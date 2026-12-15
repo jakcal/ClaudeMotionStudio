@@ -1,0 +1,23 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<style>
+html,body{margin:0;background:#0b0b0c;overflow:hidden}
+#stage{position:relative;width:1080px;height:1080px;overflow:hidden;background:#0b0b0c;font-family:-apple-system,"Helvetica Neue",Arial,sans-serif;color:#fff}
+#bg{position:absolute;inset:0}
+.c{position:absolute;z-index:1;left:0;right:0;top:390px;text-align:center}
+.c span{font-size:30px;letter-spacing:.14em;text-transform:uppercase;opacity:.7}
+.c h1{font-size:112px;letter-spacing:-.045em;margin:22px 0 0;font-weight:800;line-height:1}
+.c p{font-size:34px;opacity:.72;margin:26px 0 0}
+</style></head>
+<body><div id="stage">
+<div id="bg"></div>
+<div class="c"><span>Stockroom</span><h1>Stock, live.</h1><p>Every till, shop and stall in one count.</p></div>
+</div>
+<script src="../_core.js"></script>
+<script src="./effect.js"></script>
+<script src="../_preview.js"></script>
+<script>
+const fx = VFX["gradient-field"](document.getElementById("bg"), { colors: ["#ff6a2a", "#a78bfa", "#38bdf8"], seed: 5, base: "#0b0b0c", grain: 0.08, grid: true, speed: 0.6, amp: 0.22 });
+preview(6, (t) => fx.seek(t));
+</script>
+</body></html>

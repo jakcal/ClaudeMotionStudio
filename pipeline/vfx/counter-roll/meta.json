@@ -1,0 +1,22 @@
+{
+  "id": "counter-roll",
+  "name": "Odometer counter",
+  "type": "ui",
+  "purpose": "Key numbers that count up like a mechanical odometer: each digit rolls on its own strip with a spring and a small cascade, leading digits and thousands separators open as the number grows, prefix/suffix stay put. Several targets over time (a live revenue total, a stock count).",
+  "shapes": ["9:16", "4:5", "1:1", "16:9"],
+  "api": "const fx = VFX[\"counter-roll\"](el, { values, decimals, prefix, suffix, sep, point, stagger, f, z }); fx.seek(t); fx.valueAt(t)",
+  "params": [
+    { "name": "values", "type": "[[t, n], ...]", "doc": "Targets over time (design s, n >= 0). The first is the value before anything moves." },
+    { "name": "decimals", "type": "number", "default": 0, "doc": "Digits after the point (each one a strip too)." },
+    { "name": "prefix", "type": "string", "doc": "Fixed text before the number (\"MAD \", \"$\"). Rendered as span.vfx-cr-pre (suffix: .vfx-cr-suf) you can style." },
+    { "name": "suffix", "type": "string", "doc": "Fixed text after the number (\" kg\", \"%\")." },
+    { "name": "sep", "type": "string", "default": ",", "doc": "Thousands separator (\" \" or \".\" for fr-FR style; \"\" for none)." },
+    { "name": "point", "type": "string", "default": ".", "doc": "Decimal point (\",\" for fr-FR)." },
+    { "name": "stagger", "type": "seconds", "default": 0.03, "doc": "Delay between digits, left to right." },
+    { "name": "f", "type": "Hz", "default": 2.1, "doc": "Spring frequency of the roll." },
+    { "name": "z", "type": "ratio", "default": 0.78, "doc": "Spring damping (keep >= 0.72)." }
+  ],
+  "usage": "const REV = VFX[\"counter-roll\"]($('#rev'), { values: [[0.3, 0], [1.2, 3215.5], [2.6, 12480]], decimals: 2, prefix: 'MAD ' });\n// in window.seek: REV.seek(t);",
+  "preview": { "T": 5, "W": 1080, "H": 1080, "posterAt": 2.9 },
+  "source": "Counters from the motion-design engine (vendor/motion-design SKILL.md §2 springs, §11 counters in rebuilt screens), odometer strips."
+}

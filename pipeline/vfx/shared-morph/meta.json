@@ -1,0 +1,23 @@
+{
+  "id": "shared-morph",
+  "name": "Shared-element morph",
+  "type": "transition",
+  "purpose": "A becomes B: one element's box (position, size, radius, colour, shadow) springs into another's along a slight arc; A's content masks out inside the moving shape, B's content settles in. The handoff that replaces cuts (chip becomes card, button becomes page).",
+  "shapes": ["9:16", "4:5", "1:1", "16:9"],
+  "api": "const fx = VFX[\"shared-morph\"](from, to, { t0, dur, stage, radius, arc, f, z, zIndex }); fx.seek(t); fx.progress(t)",
+  "params": [
+    { "name": "from", "type": "element", "doc": "Element A (positioned). Its own background / radius / shadow is the shape. Hidden after the morph." },
+    { "name": "to", "type": "element", "doc": "Element B (positioned, laid out in its final place). Hidden before the morph." },
+    { "name": "t0", "type": "seconds", "default": 0, "doc": "Morph starts." },
+    { "name": "dur", "type": "seconds", "default": 0.8, "doc": "Roughly the settle time of the spring (handoff fully done at t0 + 1.35 dur)." },
+    { "name": "stage", "type": "element", "doc": "Common container for measuring (default: A's offsetParent)." },
+    { "name": "radius", "type": "[px, px]", "doc": "Corner radius from / to (default: computed border-radius of A and B)." },
+    { "name": "arc", "type": "number", "default": 0.1, "doc": "Sideways bow of the path, as a fraction of the distance (0 = straight)." },
+    { "name": "f", "type": "number", "default": 1.25, "doc": "Spring frequency x dur (higher = snappier)." },
+    { "name": "z", "type": "number", "default": 0.8, "doc": "Spring damping ratio (>= 0.72)." },
+    { "name": "zIndex", "type": "number", "default": 40, "doc": "z-index of the moving shape during the morph (contents at +1)." }
+  ],
+  "usage": "const SM = VFX[\"shared-morph\"]($('#chip'), $('#card'), { t0: 1.8, dur: 0.75 });\n// in window.seek: SM.seek(t);",
+  "preview": { "T": 4, "W": 1080, "H": 1080, "posterAt": 1.3 },
+  "source": "Shared-element handoff rule from the motion-design engine (vendor/motion-design SKILL.md §2), FLIP-measured with VFX.util.rectIn."
+}

@@ -1,0 +1,29 @@
+{
+  "id": "animated-beam",
+  "name": "Animated beam",
+  "type": "depth",
+  "purpose": "Show data flowing between parts of a product (integrations into a hub, a sale into the stock): curved beams from node edge to node edge, drawn in, then a light pulse travelling along each with glowing endpoints. The 21st.dev Animated Beam, seek-driven; one call per beam.",
+  "shapes": ["9:16", "4:5", "1:1", "16:9"],
+  "api": "const fx = VFX[\"animated-beam\"](container, { from, to, curvature, t0, dur, gap, color, colorFrom, colorTo, width, reverse, pulse, fromOffset, toOffset, baseColor, baseOpacity }); fx.seek(t); fx.arrivals(upTo)",
+  "params": [
+    { "name": "from", "type": "element", "doc": "Start node (inside container). Round nodes (border-radius >= half) are exited on their circle, others on their box." },
+    { "name": "to", "type": "element", "doc": "End node." },
+    { "name": "curvature", "type": "px", "default": 0, "doc": "Bow of the curve, perpendicular to the chord (sign = side)." },
+    { "name": "t0", "type": "seconds", "default": 0, "doc": "Base line draws in over 0.45 s; pulses start right after." },
+    { "name": "dur", "type": "seconds", "default": 1.6, "doc": "Pulse travel time (ease in-out)." },
+    { "name": "gap", "type": "seconds", "default": 0.5, "doc": "Pause between pulses (cycle = dur + gap)." },
+    { "name": "color", "type": "css colour", "default": "#ff6a2a", "doc": "Single pulse colour (sets colorFrom and colorTo)." },
+    { "name": "colorFrom", "type": "#rrggbb", "default": "#ffaa40", "doc": "Pulse tail colour." },
+    { "name": "colorTo", "type": "#rrggbb", "default": "#9c40ff", "doc": "Pulse head and endpoint glow colour." },
+    { "name": "width", "type": "px", "default": 3, "doc": "Beam stroke width." },
+    { "name": "reverse", "type": "boolean", "default": false, "doc": "Pulse runs from `to` back to `from`." },
+    { "name": "pulse", "type": "px", "default": "35% of the length (90-320)", "doc": "Pulse length." },
+    { "name": "fromOffset", "type": "{x, y}", "doc": "Shift the start anchor from the node centre." },
+    { "name": "toOffset", "type": "{x, y}", "doc": "Shift the end anchor." },
+    { "name": "baseColor", "type": "css colour", "default": "currentColor", "doc": "Faint base line colour." },
+    { "name": "baseOpacity", "type": "0-1", "default": 0.16, "doc": "Base line opacity." }
+  ],
+  "usage": "const st = $('#stage');\nconst BEAMS = ['#pos', '#web', '#bank'].map((s, i) => VFX[\"animated-beam\"](st, { from: $(s), to: $('#hub'), curvature: (i - 1) * 60, t0: 0.5 + i * 0.1, dur: 1.3 }));\n// in window.seek: BEAMS.forEach(b => b.seek(t));  BEAMS[0].arrivals(T) = landing times for the hub's reaction / sfx",
+  "preview": { "T": 4, "W": 1080, "H": 1080, "posterAt": 1.2 },
+  "source": "21st.dev Animated Beam (magicui) ported to seek(t), as in the motion-design engine (vendor/motion-design SKILL.md §2, h20/h28)."
+}

@@ -1,0 +1,172 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 880" width="1600" height="880" role="img" aria-label="ClaudeMotionStudio architecture: the Studio UI talks to one Bun server (API and ledger, scheduler, LLM proxy, render queue); the scheduler starts one Claude Code agent run per job; the agent writes an HTML film that the renderer turns into MP4, SRT and a post kit.">
+  <title>ClaudeMotionStudio architecture</title>
+  <defs>
+    <marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto-start-reverse">
+      <path d="M0 0L10 5L0 10z" fill="#6b6a64"/>
+    </marker>
+    <marker id="ahw" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto-start-reverse">
+      <path d="M0 0L10 5L0 10z" fill="#e8825f"/>
+    </marker>
+    <style>
+      text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Helvetica, Arial, sans-serif; fill: #26251f; }
+      .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+      .h { font-size: 20px; font-weight: 650; }
+      .s { font-size: 13.5px; fill: #6b6a64; }
+      .lbl { font-size: 12px; fill: #6b6a64; }
+      .row { font-size: 14px; }
+      .chip { font-size: 12px; }
+      .w { fill: #ffffff; }
+      .wd { fill: #b9b6ab; }
+      .card { fill: #ffffff; stroke: #e5e4e0; stroke-width: 1.5; }
+      .line { stroke: #6b6a64; stroke-width: 1.6; fill: none; }
+      .dash { stroke-dasharray: 5 5; }
+    </style>
+  </defs>
+
+  <rect width="1600" height="880" rx="24" fill="#f7f7f5"/>
+
+  <!-- header -->
+  <text x="40" y="64" style="font-size:13px;font-weight:700;letter-spacing:2px;fill:#d9653b">HOW IT WORKS</text>
+  <text x="40" y="104" style="font-size:30px;font-weight:700">Code decides when and what. The agent decides how.</text>
+  <text x="1560" y="104" text-anchor="end" class="s">One Bun process on your machine · one agent run per job · renders in code</text>
+
+  <!-- ========== column A: UI ========== -->
+  <rect x="40" y="150" width="280" height="390" rx="18" class="card"/>
+  <text x="64" y="186" class="h">Studio UI</text>
+  <text x="64" y="208" class="s">React 19 · Vite · you</text>
+  <g class="row">
+    <rect x="56" y="226" width="248" height="36" rx="9" fill="#f7f7f5"/><circle cx="74" cy="244" r="3.5" fill="#d9653b"/><text x="88" y="249">Project: brief, repos, brand</text>
+    <rect x="56" y="270" width="248" height="36" rx="9" fill="#f7f7f5"/><circle cx="74" cy="288" r="3.5" fill="#d9653b"/><text x="88" y="293">Prompts and idea brainstorms</text>
+    <rect x="56" y="314" width="248" height="36" rx="9" fill="#f7f7f5"/><circle cx="74" cy="332" r="3.5" fill="#d9653b"/><text x="88" y="337">Edit requests, new sections</text>
+    <rect x="56" y="358" width="248" height="36" rx="9" fill="#f7f7f5"/><circle cx="74" cy="376" r="3.5" fill="#d9653b"/><text x="88" y="381">Voices: mp3 drop or ElevenLabs</text>
+    <rect x="56" y="402" width="248" height="36" rx="9" fill="#f7f7f5"/><circle cx="74" cy="420" r="3.5" fill="#d9653b"/><text x="88" y="425">Full-screen timeline editor</text>
+    <rect x="56" y="446" width="248" height="36" rx="9" fill="#f7f7f5"/><circle cx="74" cy="464" r="3.5" fill="#d9653b"/><text x="88" y="469">Music, sounds, effects</text>
+    <rect x="56" y="490" width="248" height="36" rx="9" fill="#f7f7f5"/><circle cx="74" cy="508" r="3.5" fill="#d9653b"/><text x="88" y="513">Live agent runs, transcripts</text>
+  </g>
+
+  <!-- column A: models -->
+  <rect x="40" y="580" width="280" height="250" rx="18" class="card"/>
+  <text x="64" y="616" class="h">Your model</text>
+  <text x="64" y="638" class="s">What the agent thinks with</text>
+  <g class="row">
+    <rect x="56" y="654" width="248" height="36" rx="9" fill="#26251f"/><text x="72" y="677" class="w">Claude login <tspan class="wd">(default, direct)</tspan></text>
+    <rect x="56" y="696" width="248" height="36" rx="9" fill="#f7f7f5"/><text x="72" y="719">Anthropic API, DeepSeek, z.ai</text>
+    <rect x="56" y="738" width="248" height="36" rx="9" fill="#f7f7f5"/><text x="72" y="761">OpenAI, OpenRouter, Groq</text>
+    <rect x="56" y="780" width="248" height="36" rx="9" fill="#f7f7f5"/><text x="72" y="803">Ollama, LM Studio, vLLM</text>
+  </g>
+
+  <!-- ========== column B: server ========== -->
+  <rect x="400" y="150" width="480" height="680" rx="20" fill="#efeeeb" stroke="#e5e4e0" stroke-width="1.5"/>
+  <text x="424" y="186" class="h">Studio server</text>
+  <text x="424" y="208" class="s">Bun · Hono · SQLite (drizzle) · one port, :4322</text>
+
+  <!-- API -->
+  <rect x="420" y="226" width="440" height="104" rx="14" class="card"/>
+  <text x="444" y="260" style="font-size:17px;font-weight:650">API + ledger</text>
+  <text x="444" y="284" class="s">Projects, videos, ideas, runs, render jobs</text>
+  <text x="444" y="306" class="s">Local + Tailscale by address, a token otherwise</text>
+
+  <!-- Scheduler -->
+  <rect x="420" y="350" width="440" height="190" rx="14" class="card"/>
+  <text x="444" y="384" style="font-size:17px;font-weight:650">Scheduler</text>
+  <text x="444" y="408" class="s">Checks in code, picks one job. Idle costs nothing.</text>
+  <g class="mono chip">
+    <rect x="444" y="424" width="58" height="26" rx="13" fill="#fbe9e1" stroke="#e8825f"/><text x="473" y="441" text-anchor="middle" class="mono">setup</text>
+    <rect x="510" y="424" width="72" height="26" rx="13" fill="#fff" stroke="#d6d4ce"/><text x="546" y="441" text-anchor="middle" class="mono">request</text>
+    <rect x="590" y="424" width="52" height="26" rx="13" fill="#fff" stroke="#d6d4ce"/><text x="616" y="441" text-anchor="middle" class="mono">make</text>
+    <rect x="650" y="424" width="94" height="26" rx="13" fill="#fff" stroke="#d6d4ce"/><text x="697" y="441" text-anchor="middle" class="mono">brainstorm</text>
+    <rect x="752" y="424" width="64" height="26" rx="13" fill="#fff" stroke="#d6d4ce"/><text x="784" y="441" text-anchor="middle" class="mono">render</text>
+    <rect x="444" y="458" width="80" height="26" rx="13" fill="#fff" stroke="#d6d4ce"/><text x="484" y="475" text-anchor="middle" class="mono">continue</text>
+    <rect x="532" y="458" width="60" height="26" rx="13" fill="#fff" stroke="#d6d4ce" stroke-dasharray="3 3"/><text x="562" y="475" text-anchor="middle" class="mono">quota</text>
+  </g>
+  <text x="604" y="476" class="lbl">first match wins, left to right</text>
+  <text x="444" y="518" class="lbl">Chains queued work (max 12) · a job that failed twice in 6 h waits</text>
+
+  <!-- Proxy -->
+  <rect x="420" y="560" width="440" height="90" rx="14" class="card" stroke-dasharray="5 4"/>
+  <text x="444" y="592" style="font-size:17px;font-weight:650">LLM proxy <tspan class="s" style="font-weight:400">/llm · optional</tspan></text>
+  <text x="444" y="614" class="s">Anthropic passthrough or OpenAI translation</text>
+  <text x="444" y="634" class="s">Per-run token; your API key stays here</text>
+
+  <!-- Render queue -->
+  <rect x="420" y="670" width="440" height="140" rx="14" class="card"/>
+  <text x="444" y="704" style="font-size:17px;font-weight:650">Render queue <tspan class="s" style="font-weight:400">no agent</tspan></text>
+  <text x="444" y="728" class="s">Voice pauses matched to the script's lines</text>
+  <text x="444" y="750" class="s">Film re-timed to the real voice (WARP), .srt</text>
+  <text x="444" y="772" class="s">One render at a time, starts seconds after</text>
+  <text x="444" y="792" class="s">the last voice lands</text>
+
+  <!-- ========== column C: agent ========== -->
+  <rect x="960" y="150" width="600" height="400" rx="20" fill="#26251f"/>
+  <text x="988" y="192" class="h w" style="font-size:22px">Claude Code agent</text>
+  <rect x="1424" y="172" width="108" height="28" rx="8" fill="#3a382f"/><text x="1478" y="191" text-anchor="middle" class="mono chip" style="fill:#e8825f">claude -p</text>
+  <text x="988" y="220" class="s wd">core.md + this job's sections · Opus for films, Sonnet for the rest · 6 tools</text>
+
+  <g>
+    <rect x="988" y="250" width="500" height="56" rx="12" fill="#34332c"/>
+    <circle cx="1014" cy="278" r="12" fill="#e8825f"/><text x="1014" y="283" text-anchor="middle" style="font-size:13px;font-weight:700;fill:#26251f">1</text>
+    <text x="1040" y="274" class="w" style="font-size:16px;font-weight:600">Read the source</text>
+    <text x="1040" y="294" class="wd" style="font-size:13.5px">Mirrored repos: real facts, screens, prices, copy</text>
+
+    <rect x="988" y="318" width="500" height="56" rx="12" fill="#34332c"/>
+    <circle cx="1014" cy="346" r="12" fill="#e8825f"/><text x="1014" y="351" text-anchor="middle" style="font-size:13px;font-weight:700;fill:#26251f">2</text>
+    <text x="1040" y="342" class="w" style="font-size:16px;font-weight:600">Write native scripts</text>
+    <text x="1040" y="362" class="wd" style="font-size:13.5px">One per language, captions and hashtags per platform</text>
+
+    <rect x="988" y="386" width="500" height="56" rx="12" fill="#34332c"/>
+    <circle cx="1014" cy="414" r="12" fill="#e8825f"/><text x="1014" y="419" text-anchor="middle" style="font-size:13px;font-weight:700;fill:#26251f">3</text>
+    <text x="1040" y="410" class="w" style="font-size:16px;font-weight:600">Direct an HTML film</text>
+    <text x="1040" y="430" class="wd" style="font-size:13.5px">seek(t) clock, effects catalog, library sounds, music</text>
+
+    <rect x="988" y="454" width="500" height="56" rx="12" fill="#34332c"/>
+    <circle cx="1014" cy="482" r="12" fill="#e8825f"/><text x="1014" y="487" text-anchor="middle" style="font-size:13px;font-weight:700;fill:#26251f">4</text>
+    <text x="1040" y="478" class="w" style="font-size:16px;font-weight:600">Critique and fix</text>
+    <text x="1040" y="498" class="wd" style="font-size:13.5px">Layout check in code, then every score 8+ or it fails</text>
+
+    <path d="M1488 482H1518V414H1494" stroke="#e8825f" stroke-width="1.8" fill="none" marker-end="url(#ahw)"/>
+    <text x="1526" y="452" class="mono" style="font-size:11.5px;fill:#e8825f">≤3×</text>
+  </g>
+
+  <!-- ========== column C: renderer ========== -->
+  <rect x="960" y="600" width="600" height="230" rx="20" class="card"/>
+  <text x="988" y="640" class="h" style="font-size:22px">Renderer</text>
+  <rect x="1372" y="620" width="160" height="28" rx="8" fill="#f7f7f5" stroke="#e5e4e0"/><text x="1452" y="639" text-anchor="middle" class="mono chip">pipeline/render.ts</text>
+  <text x="988" y="666" class="s">Deterministic: the same film always gives the same frames</text>
+
+  <rect x="988" y="686" width="172" height="66" rx="12" fill="#f7f7f5" stroke="#e5e4e0"/>
+  <text x="1004" y="714" style="font-size:15px;font-weight:600">Chromium × N</text>
+  <text x="1004" y="736" class="lbl">CDP frames, motion blur</text>
+  <path d="M1160 719H1192" class="line" marker-end="url(#ah)"/>
+  <rect x="1196" y="686" width="172" height="66" rx="12" fill="#f7f7f5" stroke="#e5e4e0"/>
+  <text x="1212" y="714" style="font-size:15px;font-weight:600">ffmpeg + mixer</text>
+  <text x="1212" y="736" class="lbl">x264 BT.709, AAC, −14 LUFS</text>
+  <path d="M1368 719H1400" class="line" marker-end="url(#ah)"/>
+  <rect x="1404" y="686" width="128" height="66" rx="12" fill="#d9653b"/>
+  <text x="1420" y="714" style="font-size:15px;font-weight:650;fill:#fff">MP4 · SRT</text>
+  <text x="1420" y="736" style="font-size:12px;fill:#fde3d8">+ post kit</text>
+
+  <text x="988" y="786" class="s">Workers = CPU cores ÷ 2 · ≤ 10 Mbit/s so phones play it</text>
+  <text x="988" y="808" class="s">Ready → video page + one ntfy ping (title and link only)</text>
+
+  <!-- ========== connectors ========== -->
+  <!-- UI -> API -->
+  <path d="M320 280H418" class="line" marker-end="url(#ah)"/>
+  <text x="332" y="270" class="lbl">requests</text>
+  <!-- agent -> API (ledger CLI) -->
+  <path d="M960 280H862" class="line" marker-end="url(#ah)"/>
+  <text x="874" y="270" class="lbl">ledger CLI</text>
+  <!-- scheduler -> agent -->
+  <path d="M860 420H958" class="line" marker-end="url(#ah)"/>
+  <text x="874" y="410" class="lbl">one job</text>
+  <!-- agent -> proxy -->
+  <path d="M960 530H922V605H862" class="line dash" marker-end="url(#ah)"/>
+  <!-- proxy -> models -->
+  <path d="M420 605H322" class="line dash" marker-end="url(#ah)"/>
+  <text x="332" y="596" class="lbl">other models</text>
+  <!-- render queue -> renderer -->
+  <path d="M860 740H958" class="line" marker-end="url(#ah)"/>
+  <text x="874" y="730" class="lbl">film + voice</text>
+  <!-- agent -> renderer -->
+  <path d="M1260 550V598" class="line" marker-end="url(#ah)"/>
+  <text x="1272" y="580" class="lbl">HTML film, drafts, stills</text>
+</svg>

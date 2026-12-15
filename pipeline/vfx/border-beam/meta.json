@@ -1,0 +1,23 @@
+{
+  "id": "border-beam",
+  "name": "Border beam",
+  "type": "depth",
+  "purpose": "Draw the eye to one card, input or button: a glowing beam of light runs around its rounded border at constant speed (arc-length corrected conic gradient on a masked ring) with a soft glow. The 21st.dev Border Beam, seek-driven.",
+  "shapes": ["9:16", "4:5", "1:1", "16:9"],
+  "api": "const fx = VFX[\"border-beam\"](el, { colorFrom, colorTo, speed, t0, size, width, glow, beams, reverse, offset }); fx.seek(t)",
+  "params": [
+    { "name": "colorFrom", "type": "css colour", "default": "#ffaa40", "doc": "Tail colour (fades in from transparent)." },
+    { "name": "colorTo", "type": "css colour", "default": "#9c40ff", "doc": "Head colour (brightest)." },
+    { "name": "speed", "type": "seconds", "default": 4, "doc": "Seconds per lap (set it to the loop length or a divisor of it for a seamless loop)." },
+    { "name": "t0", "type": "seconds", "default": 0, "doc": "Beam fades in over 0.5 s and starts at the top-left straight." },
+    { "name": "size", "type": "px", "default": "22% of the perimeter, max 420", "doc": "Beam length along the border." },
+    { "name": "width", "type": "px", "default": 2.5, "doc": "Ring thickness (covers el's own border)." },
+    { "name": "glow", "type": "number", "default": 1, "doc": "Glow strength multiplier (0 = no glow)." },
+    { "name": "beams", "type": "number", "default": 1, "doc": "Number of beams evenly spaced (2 = opposite corners)." },
+    { "name": "reverse", "type": "boolean", "default": false, "doc": "Run counter-clockwise." },
+    { "name": "offset", "type": "0-1", "default": 0, "doc": "Start position as a fraction of the lap." }
+  ],
+  "usage": "const BB = VFX[\"border-beam\"]($('#ai-card'), { colorFrom: '#ff6a2a', colorTo: '#a78bfa', speed: 4, t0: 1.2 });\n// in window.seek: BB.seek(t);",
+  "preview": { "T": 4, "W": 1080, "H": 1080, "posterAt": 1.2 },
+  "source": "21st.dev Border Beam (magicui) ported to seek(t), as in the motion-design engine (vendor/motion-design SKILL.md §2, h20/h28)."
+}

@@ -1,0 +1,26 @@
+{
+  "id": "gradient-field",
+  "name": "Gradient field",
+  "type": "depth",
+  "purpose": "A living background behind a title, a glass card or a product shot: soft brand-colour blobs drifting on seeded paths, a dotted grid fading to the edges, a vignette and a seeded film grain (static unless grainFps is set). Every layer is painted once and only moved.",
+  "shapes": ["9:16", "4:5", "1:1", "16:9"],
+  "api": "const fx = VFX[\"gradient-field\"](el, { colors, seed, base, grain, grainFps, grid, count, size, amp, speed, intensity, blend, vignette }); fx.seek(t)",
+  "params": [
+    { "name": "colors", "type": "#rrggbb[]", "default": "[\"#ff6a2a\", \"#a78bfa\", \"#38bdf8\"]", "doc": "Blob colours (cycled over count blobs)." },
+    { "name": "seed", "type": "number", "default": 3, "doc": "Seeds blob sizes, homes, drift phases and the grain tile." },
+    { "name": "base", "type": "css background", "doc": "Background under the blobs (default: el's own)." },
+    { "name": "grain", "type": "0-1", "default": 0.07, "doc": "Grain opacity (0 = none). Static by default." },
+    { "name": "grainFps", "type": "number", "default": 0, "doc": "Grain shimmer rate per second (0 = static). Moving grain makes the video much heavier; keep it under 6 and grain under 0.05." },
+    { "name": "grid", "type": "boolean|{size, dot, color}", "default": "off", "doc": "Dotted grid (default 40 px step, 1.6 px dots, white 22%), faded towards the edges, drifting slowly." },
+    { "name": "count", "type": "number", "default": "colors + 1 (min 3)", "doc": "Number of blobs." },
+    { "name": "size", "type": "fraction", "default": 0.75, "doc": "Blob diameter as a fraction of the longer side (each one 75-125% of it)." },
+    { "name": "amp", "type": "fraction", "default": 0.16, "doc": "Drift amplitude as a fraction of the blob size." },
+    { "name": "speed", "type": "number", "default": 0.35, "doc": "Drift speed multiplier." },
+    { "name": "intensity", "type": "0-1", "default": 0.85, "doc": "Blob opacity." },
+    { "name": "blend", "type": "css mix-blend-mode", "doc": "Blend for the blobs (e.g. \"screen\" on dark, \"multiply\" on light)." },
+    { "name": "vignette", "type": "0-1|false", "default": 0.35, "doc": "Edge darkening strength (false = none)." }
+  ],
+  "usage": "const BG = VFX[\"gradient-field\"]($('#bg'), { colors: ['#ff6a2a', '#a78bfa'], seed: 5, base: '#0b0b0c', grain: 0.08, grid: true });\n// in window.seek: BG.seek(t);",
+  "preview": { "T": 6, "W": 1080, "H": 1080, "posterAt": 2.0 },
+  "source": "Dotted grid + drifting blobs from the motion-design engine (vendor/motion-design SKILL.md §2, h20/h28), grain from a seeded canvas tile."
+}

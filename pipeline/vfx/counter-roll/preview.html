@@ -1,0 +1,41 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<style>
+html,body{margin:0;background:#eceae5;overflow:hidden}
+#stage{position:relative;width:1080px;height:1080px;overflow:hidden;background:#f5f5f2;font-family:-apple-system,"Helvetica Neue",Arial,sans-serif;color:#0f172a}
+.card{position:absolute;left:90px;right:90px;top:170px;height:740px;border-radius:44px;background:#fff;border:1px solid #e7e4dd;box-shadow:0 30px 80px rgba(15,23,42,.08);padding:64px;box-sizing:border-box}
+.lbl{font-size:34px;color:#64748b;display:flex;justify-content:space-between}.lbl b{color:#16a34a;font-weight:600}
+#rev{font-size:124px;font-weight:800;letter-spacing:-.045em;margin-top:22px;display:block}
+#rev .cur{font-size:64px;line-height:1.95em;height:1.95em;font-weight:700;letter-spacing:-.02em;margin-right:18px;color:#94a3b8}
+.stats{display:flex;gap:28px;margin-top:56px}
+.st{flex:1;border-radius:28px;background:#f6f5f1;padding:30px 34px}
+.st>span{font-size:28px;color:#64748b;display:block;margin-bottom:6px}.st b{font-size:64px;font-weight:750;letter-spacing:-.03em}
+.chip{position:absolute;left:64px;bottom:60px;display:flex;align-items:center;gap:18px;font-size:30px;background:#0f172a;color:#fff;border-radius:40px;padding:20px 30px;will-change:transform,opacity}
+.chip i{width:16px;height:16px;border-radius:50%;background:#cdf24f;display:block}
+</style></head>
+<body><div id="stage">
+<div class="card">
+<div class="lbl"><span>Today's revenue · Store 1</span><b>+18.4%</b></div>
+<div id="rev"></div>
+<div class="stats"><div class="st"><span>Orders</span><b id="ord"></b></div><div class="st"><span>Avg. basket</span><b id="avg"></b></div></div>
+<div class="chip" id="chip"><i></i>Order #1043 · MAD 86.40 · just now</div>
+</div></div>
+<script src="../_core.js"></script>
+<script src="./effect.js"></script>
+<script src="../_preview.js"></script>
+<script>
+const { step, clamp } = VFX.util;
+const K = [0.3, 1.0, 2.4, 3.5];
+const REV = VFX["counter-roll"](document.getElementById("rev"), { values: [[K[0], 0], [K[1], 3215.5], [K[2], 12480], [K[3], 12566.4]], decimals: 2, prefix: "MAD " });
+document.querySelector("#rev > .vfx-cr-pre").classList.add("cur");
+const ORD = VFX["counter-roll"](document.getElementById("ord"), { values: [[K[0], 0], [K[1], 38], [K[2], 148], [K[3], 149]] });
+const AVG = VFX["counter-roll"](document.getElementById("avg"), { values: [[K[0], 0], [K[1], 84.6], [K[2], 84.3], [K[3], 84.34]], decimals: 2 });
+const chip = document.getElementById("chip");
+preview(5, (t) => {
+  REV.seek(t); ORD.seek(t); AVG.seek(t);
+  const p = step(t - K[3] + 0.1, 2.0, 0.8);
+  chip.style.opacity = clamp(p * 1.5).toFixed(3);
+  chip.style.transform = `translateY(${((1 - p) * 40).toFixed(2)}px)`;
+});
+</script>
+</body></html>

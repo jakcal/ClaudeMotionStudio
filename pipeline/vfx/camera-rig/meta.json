@@ -1,0 +1,23 @@
+{
+  "id": "camera-rig",
+  "name": "Camera rig",
+  "type": "camera",
+  "purpose": "The film's camera: one transform on a world container from keyframes [t, zoom, x, y], eased segments with log-space zoom, optional beat / bar punches after a drop and a subtle handheld drift. Push-ins on a detail, pans between screens, pull-backs.",
+  "shapes": ["9:16", "4:5", "1:1", "16:9"],
+  "api": "const cam = VFX[\"camera-rig\"](world, { keys, W, H, bpm, offset, drop, punch, bar, drift, ease }); cam.seek(t); cam.at(t) -> {z, x, y, r}",
+  "params": [
+    { "name": "keys", "type": "[[t, zoom, x, y], ...]", "doc": "Camera keyframes sorted by t: zoom (1 = 1:1) and the world point (px) to centre. Hold = two equal keys." },
+    { "name": "W", "type": "px", "doc": "Stage width (default: world.offsetWidth)." },
+    { "name": "H", "type": "px", "doc": "Stage height (default: world.offsetHeight)." },
+    { "name": "bpm", "type": "number", "doc": "Tempo for punches. No bpm = no punches." },
+    { "name": "offset", "type": "seconds", "default": 0, "doc": "Time of beat 0." },
+    { "name": "drop", "type": "seconds|null", "default": null, "doc": "From this beat on, every 4th beat (bar) adds the bar punch." },
+    { "name": "punch", "type": "number", "default": 0.012, "doc": "Zoom added per beat (25 ms attack, 140 ms exponential decay)." },
+    { "name": "bar", "type": "number", "default": 0.03, "doc": "Extra zoom per bar after the drop." },
+    { "name": "drift", "type": "number", "default": 0, "doc": "Handheld amount: 1 = about 6 px screen sway and 0.15 deg roll (screen px, so close-ups do not shake harder)." },
+    { "name": "ease", "type": "function", "default": "VFX.util.io", "doc": "Segment ease (0..1 -> 0..1)." }
+  ],
+  "usage": "const CAM = VFX[\"camera-rig\"]($('#world'), { keys: [[0, 1, 540, 960], [1.2, 1, 540, 960], [2.4, 2.6, 760, 620], [4, 2.6, 760, 620]], bpm: 120, drop: 2.4, drift: 1 });\n// in window.seek: CAM.seek(t);",
+  "preview": { "T": 6, "W": 1080, "H": 1080, "posterAt": 2.6 },
+  "source": "Camera rules from the motion-design engine (vendor/motion-design SKILL.md §2: one transform, keys [t, zoom, x, y], log-space zoom, beat +0.012 / bar +0.03 after the drop, exp decay)."
+}

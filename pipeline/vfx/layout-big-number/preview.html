@@ -1,0 +1,23 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<style>
+html,body{margin:0;background:#101113;overflow:hidden}
+#stage{position:relative;width:1080px;height:1920px;overflow:hidden;font-family:-apple-system,"Helvetica Neue",Arial,sans-serif}
+</style></head>
+<body><div id="stage"></div>
+<script src="../_core.js"></script>
+<script src="./effect.js"></script>
+<script src="../_preview.js"></script>
+<script>
+const stage = document.getElementById("stage");
+const L = VFX["layout-big-number"](stage, { W: 1080, H: 1920, t0: 0.1, fit: "1,284" });
+L.slots.label.textContent = "Orders this week";
+L.slots.context.innerHTML = "Up from <b style='color:#fff'>912</b> before the shop moved its tills to one screen.";
+const { step, clamp } = VFX.util;
+preview(5, (t) => {
+  const k = clamp(step(t - 0.15, 0.55, 0.95));
+  L.slots.number.textContent = Math.round(1284 * k).toLocaleString("en-US");
+  L.seek(t);
+});
+</script>
+</body></html>

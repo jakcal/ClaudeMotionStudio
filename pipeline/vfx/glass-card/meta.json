@@ -1,0 +1,22 @@
+{
+  "id": "glass-card",
+  "name": "Glass card",
+  "type": "depth",
+  "purpose": "A frosted-glass product card (balance, KPI, feature) floating over colour: backdrop blur + saturate, lit top edge, deep soft shadow, a specular glow that follows the tilt, a sheen sweep at a chosen time and a gentle 3D tilt drift.",
+  "shapes": ["9:16", "4:5", "1:1", "16:9"],
+  "api": "const fx = VFX[\"glass-card\"](el, { t0, sheenAt, sheenDur, tilt, blur, tint, radius, rise, dark }); fx.seek(t)",
+  "params": [
+    { "name": "t0", "type": "seconds", "default": 0, "doc": "Spring entrance (rises, untilts from 16 deg, fades in)." },
+    { "name": "sheenAt", "type": "seconds", "default": "t0 + 0.9", "doc": "Sheen band starts sweeping left to right." },
+    { "name": "sheenDur", "type": "seconds", "default": 1.0, "doc": "Sweep time (ease in-out)." },
+    { "name": "tilt", "type": "degrees", "default": 5, "doc": "Idle tilt drift amplitude (0 = flat)." },
+    { "name": "blur", "type": "px", "default": 28, "doc": "Backdrop blur radius." },
+    { "name": "tint", "type": "css background", "doc": "Override the glass fill (default a white or ink gradient at 12-34%)." },
+    { "name": "radius", "type": "px", "default": "el's own or 40", "doc": "Corner radius." },
+    { "name": "rise", "type": "px", "default": 80, "doc": "Entrance travel." },
+    { "name": "dark", "type": "boolean", "default": false, "doc": "Ink glass for light-on-dark cards over bright backgrounds." }
+  ],
+  "usage": "const G = VFX[\"glass-card\"]($('#card'), { t0: 0.4, sheenAt: 1.8, tilt: 4 });\n// in window.seek: G.seek(t);  pair with gradient-field behind it",
+  "preview": { "T": 5, "W": 1080, "H": 1080, "posterAt": 2.0 },
+  "source": "Glass + sheen sweep from the motion-design engine (vendor/motion-design SKILL.md §2: glass, sheen sweep in h20/h28), CSS backdrop-filter instead of canvas displacement."
+}

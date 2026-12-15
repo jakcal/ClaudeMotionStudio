@@ -1,0 +1,24 @@
+{
+  "id": "layout-browser",
+  "name": "Browser / laptop window",
+  "type": "layout",
+  "purpose": "Web-app shot: a browser window (traffic lights, tabs, URL bar) or a laptop holding one, with an optional caption column beside it (16:9) or under it (1:1). Enters with a perspective tilt that springs flat, then sways slowly.",
+  "shapes": ["16:9", "1:1"],
+  "api": "const L = VFX[\"layout-browser\"](stage, { W, H, url, title, tabs, device, caption, aspect, t0, accent, ground }); L.slots.screen, L.slots.caption, L.device; L.seek(t)",
+  "params": [
+    { "name": "W", "type": "px", "doc": "Stage width (default stage.offsetWidth). W/H > 1.3 = caption column on the left; else caption under the window." },
+    { "name": "H", "type": "px", "doc": "Stage height (default stage.offsetHeight)." },
+    { "name": "url", "type": "string", "default": "app.example.com/orders", "doc": "Text of the URL bar; the host part is drawn darker than the path." },
+    { "name": "title", "type": "string", "default": "Orders", "doc": "Active tab title (ignored when tabs is given)." },
+    { "name": "tabs", "type": "string[]", "default": "[title, 'Stock', 'Reports']", "doc": "Tab titles; the first is the active one." },
+    { "name": "device", "type": "\"browser\"|\"laptop\"", "default": "browser", "doc": "Bare browser window, or the window inside a laptop (bezel, camera, base with notch)." },
+    { "name": "caption", "type": "boolean", "default": true, "doc": "Reserve a caption slot (false: the device takes the whole safe zone and slots.caption is null)." },
+    { "name": "aspect", "type": "number", "default": 1.6, "doc": "Page area width / height (screen slot)." },
+    { "name": "t0", "type": "seconds", "default": 0, "doc": "Entrance start: tilt springs flat over ~0.9 s; caption rises at +0.3." },
+    { "name": "accent", "type": "css colour", "default": "#ff6a2a", "doc": "Favicon of the active tab and the avatar." },
+    { "name": "ground", "type": "css colour", "default": "transparent", "doc": "Optional background for the layout root." }
+  ],
+  "usage": "const L = VFX[\"layout-browser\"]($('#stage'), { W: 1920, H: 1080, url: 'app.tillbook.io/orders', device: 'laptop', t0: 0.2 });\nL.slots.screen.appendChild(myDashboard);\nL.slots.caption.innerHTML = '<h1>Orders, sorted.</h1>';\n// in window.seek: L.seek(t);",
+  "preview": { "T": 5, "W": 1920, "H": 1080, "posterAt": 2.6 },
+  "source": "Web product hero (device mockup with tilt-to-flat entrance), built for the studio's layout catalog."
+}

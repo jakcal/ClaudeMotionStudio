@@ -1,0 +1,47 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<style>
+html,body{margin:0;background:#e9e4da;overflow:hidden}
+#stage{position:relative;width:1080px;height:1080px;overflow:hidden;background:#e9e4da;font-family:-apple-system,"Helvetica Neue",Arial,sans-serif}
+.old{position:absolute;inset:0;background:#f3f3f1;font:28px/1 Menlo,monospace;color:#3b3b3b;padding:110px 0 0}
+.old table{border-collapse:collapse;width:100%}
+.old td{border:1.5px solid #cfcfcb;padding:16px 14px;white-space:nowrap}
+.old tr:first-child td{background:#e2e2de;font-weight:700}
+.old .err{color:#c62828;background:#fdecea}
+.old .note{position:absolute;left:470px;top:640px;background:#fff59d;color:#5b5200;padding:20px 24px;transform:rotate(-3deg);font:30px/1.2 -apple-system,Arial;box-shadow:0 6px 14px rgba(0,0,0,.15);width:330px}
+.new{position:absolute;inset:0;background:#fbfaf8;padding:118px 48px 0;box-sizing:border-box;color:#15171b}
+.new h3{font-size:52px;letter-spacing:-.03em;margin:0 0 8px}
+.new .sub{font-size:30px;color:#8c877d;margin-bottom:30px}
+.it{display:flex;align-items:center;justify-content:space-between;background:#fff;border-radius:22px;padding:24px 28px;margin-bottom:18px;box-shadow:0 0 0 2px #efece6;font-size:34px}
+.it small{display:block;font-size:28px;color:#9a958a;margin-top:4px}
+.it .q{font-size:56px;font-weight:800;letter-spacing:-.03em;margin-left:auto;margin-right:24px}
+.chip{font-size:28px;font-weight:700;padding:10px 18px;border-radius:99px}
+.ok{background:#e4f3e8;color:#1f7a3d}.low{background:#fff0e6;color:#d0490e}
+</style></head>
+<body><div id="stage"></div>
+<script src="../_core.js"></script>
+<script src="./effect.js"></script>
+<script src="../_preview.js"></script>
+<script>
+const stage = document.getElementById("stage");
+const L = VFX["layout-before-after"](stage, { W: 1080, H: 1080, t0: 0.1, keys: [[0.35, 0.94], [1.1, 0.14], [2.5, 0.6], [3.7, 0.4]], labels: ["Spreadsheet", "Tillbook"] });
+L.slots.before.innerHTML = `<div class="old"><table>
+<tr><td>A</td><td>item</td><td>qty</td><td>qty_v2</td><td>shop</td></tr>
+<tr><td>2</td><td>oat milk 1L</td><td>42</td><td class="err">#REF!</td><td>HARB</td></tr>
+<tr><td>3</td><td>sourdough</td><td>7</td><td>6??</td><td>mill</td></tr>
+<tr><td>4</td><td>cold brew</td><td>118</td><td>118</td><td>Harb.</td></tr>
+<tr><td>5</td><td>granola 500</td><td class="err">#VALUE!</td><td>27</td><td>stn</td></tr>
+<tr><td>6</td><td>oat milk</td><td>40</td><td></td><td>mill</td></tr>
+<tr><td>7</td><td>Sourdough Loaf</td><td>?</td><td>5</td><td>HARB</td></tr>
+<tr><td>8</td><td>coffee beans</td><td>12</td><td>12</td><td></td></tr>
+<tr><td>9</td><td>jam (strawb)</td><td>31</td><td class="err">#N/A</td><td>stn</td></tr>
+<tr><td>10</td><td>granola</td><td>27</td><td>26</td><td>mill</td></tr>
+</table><div class="note">recount sourdough fri?? ask Mo</div></div>`;
+L.slots.after.innerHTML = `<div class="new"><h3>Stock, all shops</h3><div class="sub">Counted live from 3 tills</div>
+<div class="it"><div>Oat milk 1 L<small>Harbour St, Mill Lane</small></div><div class="q">82</div><div class="chip ok">OK</div></div>
+<div class="it"><div>Sourdough loaf<small>Harbour St</small></div><div class="q">5</div><div class="chip low">Low</div></div>
+<div class="it"><div>Cold brew 330 ml<small>Harbour St</small></div><div class="q">118</div><div class="chip ok">OK</div></div>
+<div class="it"><div>Granola 500 g<small>Mill Lane, Station Rd</small></div><div class="q">53</div><div class="chip ok">OK</div></div></div>`;
+preview(5, (t) => L.seek(t));
+</script>
+</body></html>

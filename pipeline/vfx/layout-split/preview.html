@@ -1,0 +1,40 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<style>
+html,body{margin:0;background:#ece8df;overflow:hidden}
+#stage{position:relative;width:1920px;height:1080px;overflow:hidden;font-family:-apple-system,"Helvetica Neue",Arial,sans-serif}
+.eye{font:700 30px/1 Menlo,monospace;letter-spacing:.14em;text-transform:uppercase;color:#ff6a2a;margin-bottom:36px}
+.h{font-size:104px;line-height:.98;font-weight:800;letter-spacing:-.035em;margin:0 0 40px}
+.p{font-size:42px;line-height:1.3;color:#b9b5ac;margin:0;max-width:640px}
+.card{width:1000px;background:#fff;border-radius:32px;box-shadow:0 2px 0 rgba(0,0,0,.04),0 30px 80px -20px rgba(30,25,15,.28);padding:40px 44px;box-sizing:border-box;color:#15171b}
+.top{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:26px}
+.top b{font-size:44px;letter-spacing:-.02em}
+.top span{font-size:30px;color:#8a8579}
+.row{display:grid;grid-template-columns:1fr 150px 170px;align-items:center;padding:22px 0;border-top:2px solid #f0ede6;font-size:34px}
+.row .sku{display:block;font:500 26px Menlo,monospace;color:#9a958a;margin-top:6px}
+.q{font-weight:800;font-size:44px;text-align:right;font-variant-numeric:tabular-nums;padding-right:28px}
+.chip{justify-self:end;font-size:28px;font-weight:700;padding:10px 20px;border-radius:99px}
+.ok{background:#e4f3e8;color:#1f7a3d}.low{background:#fff0e6;color:#d0490e}
+.hi{background:#fff7f1;border-radius:18px;margin:0 -20px;padding:22px 20px}
+</style></head>
+<body><div id="stage"></div>
+<script src="../_core.js"></script>
+<script src="./effect.js"></script>
+<script src="../_preview.js"></script>
+<script>
+const stage = document.getElementById("stage");
+const L = VFX["layout-split"](stage, { W: 1920, H: 1080, side: "left", ratio: 0.42, t0: 0.15 });
+L.slots.text.innerHTML = `<div class="eye">Inventory</div><h1 class="h">Stock that counts itself.</h1><p class="p">Every sale at the till updates the shelf count in under a second.</p>`;
+L.slots.visual.innerHTML = `<div class="card"><div class="top"><b>Back room</b><span>Live, 3 tills</span></div>
+<div class="row"><div>Oat milk 1 L<span class="sku">SKU 40-118</span></div><div class="q" id="q1">42</div><div class="chip ok">In stock</div></div>
+<div class="row hi" id="hl"><div>Sourdough loaf<span class="sku">SKU 12-007</span></div><div class="q" id="q2">6</div><div class="chip low" id="c2">Low</div></div>
+<div class="row"><div>Cold brew 330 ml<span class="sku">SKU 40-221</span></div><div class="q">118</div><div class="chip ok">In stock</div></div>
+<div class="row"><div>Granola 500 g<span class="sku">SKU 31-054</span></div><div class="q">27</div><div class="chip ok">In stock</div></div></div>`;
+const q2 = document.getElementById("q2"), hl = document.getElementById("hl");
+preview(5, (t) => {
+  L.seek(t);
+  q2.textContent = t < 2.4 ? "7" : t < 3.6 ? "6" : "5";
+  hl.style.background = `rgba(255,106,42,${(0.14 * Math.max(0, 1 - Math.abs(t - 2.5) / 0.6) + 0.04).toFixed(3)})`;
+});
+</script>
+</body></html>

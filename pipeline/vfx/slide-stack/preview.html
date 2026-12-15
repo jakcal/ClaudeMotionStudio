@@ -1,0 +1,37 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<style>
+html,body{margin:0;background:#f5f5f2;overflow:hidden}
+#stage{position:relative;width:1080px;height:1080px;overflow:hidden;background:#f5f5f2;font-family:-apple-system,"Helvetica Neue",Arial,sans-serif;color:#0f172a}
+.card{position:absolute;left:150px;top:250px;width:780px;height:680px;border-radius:44px;background:#fff;box-shadow:0 30px 70px rgba(15,23,42,.12),0 2px 0 rgba(15,23,42,.04);overflow:hidden;box-sizing:border-box;padding:60px}
+.card small{display:block;font-size:26px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#94a3b8}
+.card h2{margin:14px 0 36px;font-size:64px;letter-spacing:-.03em;line-height:1.05}
+.card .n{position:absolute;right:56px;top:52px;width:72px;height:72px;border-radius:50%;background:#0f172a;color:#fff;font-size:34px;font-weight:800;display:flex;align-items:center;justify-content:center}
+.drop{height:300px;border:3px dashed #cbd5e1;border-radius:28px;display:flex;align-items:center;justify-content:center;font-size:30px;color:#64748b}
+.sw{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.sw div{height:136px;border-radius:24px;background:#f1f5f9;font-size:28px;font-weight:600;padding:26px;box-sizing:border-box}
+.sw div.on{background:#0f172a;color:#fff}
+.cap{font-size:34px;line-height:1.5;color:#334155}
+.cap b{background:#ff6a2a;color:#fff;padding:2px 10px;border-radius:10px}
+.cap p{margin:0 0 18px}
+.ex{display:flex;flex-direction:column;gap:20px}
+.ex div{height:84px;border-radius:22px;background:#f1f5f9;display:flex;align-items:center;padding:0 28px;font-size:30px;gap:18px}
+.ex div i{margin-left:auto;font-style:normal;color:#64748b;font-size:26px}
+.ex .go{background:#ff6a2a;color:#fff;justify-content:center;font-weight:700}
+.head{position:absolute;left:150px;top:96px;font-size:34px;font-weight:600;color:#64748b}
+</style></head>
+<body><div id="stage">
+<div class="head">New film, 4 steps</div>
+<div class="card"><small>Step 1</small><h2>Drop your footage</h2><div class="n">1</div><div class="drop">launch-demo.mov · 2.1 GB</div></div>
+<div class="card"><small>Step 2</small><h2>Pick a look</h2><div class="n">2</div><div class="sw"><div>Editorial</div><div class="on">Product</div><div>Bold type</div><div>Minimal</div></div></div>
+<div class="card"><small>Step 3</small><h2>Captions, auto</h2><div class="n">3</div><div class="cap"><p>Every release, <b>one film.</b></p><p>Cut in minutes, not days.</p></div></div>
+<div class="card"><small>Step 4</small><h2>Export</h2><div class="n">4</div><div class="ex"><div>9:16 Stories<i>1080 x 1920</i></div><div>1:1 Feed<i>1080 x 1080</i></div><div class="go">Render 2 formats</div></div></div>
+</div>
+<script src="../_core.js"></script>
+<script src="./effect.js"></script>
+<script src="../_preview.js"></script>
+<script>
+const fx = VFX["slide-stack"]([...document.querySelectorAll(".card")], { times: [0.1, 1.25, 2.4, 3.55], enterFirst: true });
+preview(5, (t) => fx.seek(t));
+</script>
+</body></html>

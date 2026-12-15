@@ -1,0 +1,24 @@
+{
+  "id": "word-swap",
+  "name": "Word swap slot",
+  "type": "text",
+  "purpose": "Hook line with one live word: the slot cycles through a list (old word masks up and out, new word springs in) while the slot width springs so the sentence re-flows.",
+  "shapes": ["9:16", "4:5", "1:1", "16:9"],
+  "hook": true,
+  "api": "const fx = VFX[\"word-swap\"](el, { text, words, times, every, t0, accent, pill, hold }); fx.seek(t); fx.index(t)",
+  "params": [
+    { "name": "text", "type": "string", "doc": "Sentence with {} where the slot goes. *word = accent, ~ = nbsp, | = line break (keep the slot at a line end so width changes never re-wrap). Default: el's text with the slot at the end." },
+    { "name": "words", "type": "string[]", "doc": "Words (or short phrases, ~ for nbsp) the slot cycles through. The last one stays." },
+    { "name": "times", "type": "seconds[]", "doc": "Arrival time of each word (design s). Default t0 + i * every." },
+    { "name": "every", "type": "seconds", "default": 1, "doc": "Gap between swaps when times is not given." },
+    { "name": "t0", "type": "seconds", "default": 0, "doc": "First word arrives." },
+    { "name": "accent", "type": "css colour", "default": "currentColor", "doc": "Colour of the slot words and the pill." },
+    { "name": "pill", "type": "boolean", "default": false, "doc": "Soft accent pill (12% opacity) behind the slot, springing with its width." },
+    { "name": "hold", "type": "boolean", "default": false, "doc": "First word is already in place before its time (no entrance)." },
+    { "name": "f", "type": "number", "default": 2.1, "doc": "Width spring frequency (Hz)." },
+    { "name": "z", "type": "number", "default": 0.78, "doc": "Width spring damping ratio (keep >= 0.72)." }
+  ],
+  "usage": "const WS = VFX[\"word-swap\"]($('h1'), { text: 'Turn every {} into a film', words: ['release', 'changelog', 'demo', 'pitch~deck'], t0: 0.3, every: 0.9, accent: '#ff6a2a', pill: true });\n// in window.seek: WS.seek(t);",
+  "preview": { "T": 5, "W": 1080, "H": 1080, "posterAt": 1.6 },
+  "source": "Rotating-word hook (masked text rise + spring width) from the motion-design engine, vendor/motion-design SKILL.md §2."
+}

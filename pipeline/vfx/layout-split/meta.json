@@ -1,0 +1,22 @@
+{
+  "id": "layout-split",
+  "name": "Split screen",
+  "type": "layout",
+  "purpose": "Breaks the caption-on-top skeleton: a coloured text column beside the visual (16:9, 1:1) or a text panel under it (9:16, 4:5). The panel slides in, an accent divider springs along the seam, the text rises, the visual settles from a slight zoom.",
+  "shapes": ["16:9", "1:1", "9:16", "4:5"],
+  "api": "const L = VFX[\"layout-split\"](stage, { W, H, side, ratio, t0, ground, panel, ink, accent }); L.slots.text, L.slots.visual; L.seek(t)",
+  "params": [
+    { "name": "W", "type": "px", "doc": "Stage width (default stage.offsetWidth). Landscape split when W/H >= 0.95, else stacked." },
+    { "name": "H", "type": "px", "doc": "Stage height (default stage.offsetHeight)." },
+    { "name": "side", "type": "\"left\"|\"right\"|\"bottom\"|\"top\"", "default": "left / bottom", "doc": "Where the text panel goes: left or right in landscape, bottom or top in portrait." },
+    { "name": "ratio", "type": "0..1", "default": "0.42 / 0.4", "doc": "Share of the frame the text panel takes (width in landscape, height in portrait)." },
+    { "name": "t0", "type": "seconds", "default": 0, "doc": "Entrance start (design time). Panel, then divider (+0.12), visual (+0.18), text (+0.38)." },
+    { "name": "ground", "type": "css colour", "default": "#ece8df", "doc": "Background of the visual side." },
+    { "name": "panel", "type": "css colour", "default": "#15171b", "doc": "Background of the text panel." },
+    { "name": "ink", "type": "css colour", "default": "#f6f3ec", "doc": "Text colour inherited by the text slot." },
+    { "name": "accent", "type": "css colour", "default": "#ff6a2a", "doc": "Divider and seam pill colour." }
+  ],
+  "usage": "const L = VFX[\"layout-split\"]($('#stage'), { W: 1920, H: 1080, side: 'left', t0: 0.2, panel: '#15171b', accent: '#ff6a2a' });\nL.slots.text.innerHTML = '<h1>Stock that counts itself</h1><p>Every sale updates the shelf.</p>';\nL.slots.visual.appendChild(myDashboardCard);\n// in window.seek: L.seek(t);",
+  "preview": { "T": 5, "W": 1920, "H": 1080, "posterAt": 2.2 },
+  "source": "Split-screen product film layout (editorial text column + product visual), built for the studio's layout catalog."
+}

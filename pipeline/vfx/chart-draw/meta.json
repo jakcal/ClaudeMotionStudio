@@ -1,0 +1,28 @@
+{
+  "id": "chart-draw",
+  "name": "Chart draw",
+  "type": "ui",
+  "purpose": "Proof with a real number: a line chart that draws itself (pen + gradient area + dots popping + value tag) or bars growing with a spring stagger, gridlines and labels built in SVG from the data.",
+  "shapes": ["9:16", "4:5", "1:1", "16:9"],
+  "api": "const fx = VFX[\"chart-draw\"](el, { data, labels, kind, t0, dur, color, yMax, ticks, format, font, pad, highlight, tag, width, stagger }); fx.seek(t); fx.pointAt(i); fx.passAt(i)",
+  "params": [
+    { "name": "data", "type": "number[]", "doc": "Values (>= 0), left to right." },
+    { "name": "labels", "type": "string[]", "doc": "Optional x labels, one per value." },
+    { "name": "kind", "type": "\"line\"|\"bar\"", "default": "line", "doc": "Line (drawn by a pen) or bars (grow from the baseline)." },
+    { "name": "t0", "type": "seconds", "default": 0, "doc": "Pen starts / first bar grows. Gridlines fade in during the 0.45 s before." },
+    { "name": "dur", "type": "seconds", "default": 1.4, "doc": "Line draw time (ease in-out). Bars: spread of the stagger." },
+    { "name": "color", "type": "css colour", "default": "#ff6a2a", "doc": "Line, area, dots, highlighted bar." },
+    { "name": "yMax", "type": "number", "doc": "Top of the y axis (default: a nice number above the max)." },
+    { "name": "ticks", "type": "number", "default": 4, "doc": "Number of y gridline steps." },
+    { "name": "format", "type": "fn(v)->string", "doc": "Y label / tag formatter (default 12.4k style)." },
+    { "name": "font", "type": "px", "default": 28, "doc": "Label size (keep >= 28 at 1080 wide)." },
+    { "name": "pad", "type": "{l, r, t, b}", "doc": "Plot padding inside el (defaults scale with font)." },
+    { "name": "highlight", "type": "index", "default": "last", "doc": "Bar drawn at full colour with a value tag; the others at 28%." },
+    { "name": "tag", "type": "string", "doc": "Text of the value tag (default format(last value))." },
+    { "name": "width", "type": "px", "default": 6, "doc": "Line stroke width." },
+    { "name": "stagger", "type": "seconds", "doc": "Bar delay (default min(0.09, dur / n))." }
+  ],
+  "usage": "const CH = VFX[\"chart-draw\"]($('#plot'), { data: [5200, 6100, 7400, 14040], labels: ['W1','W2','W3','W4'], t0: 1.0, dur: 1.4, color: '#ff6a2a', tag: 'MAD 14.0k' });\n// in window.seek: CH.seek(t);  CH.passAt(3) = when the pen reaches the last point (sfx:pop)",
+  "preview": { "T": 5, "W": 1080, "H": 1080, "posterAt": 3.0 },
+  "source": "SVG curve draw (LinkedIn loops micro-prompt, vendor/motion-design SKILL.md §9b) and chart state of the UI-morph prompt, seek-driven per §2."
+}

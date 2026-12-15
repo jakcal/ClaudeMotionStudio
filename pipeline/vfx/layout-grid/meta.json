@@ -1,0 +1,22 @@
+{
+  "id": "layout-grid",
+  "name": "Grid of screens with focus",
+  "type": "layout",
+  "purpose": "Feature wall: a grid of mini screens (3x2, 2x2, 2x3, 3x3) cascades in diagonally, idles with independent drift, then one cell zooms to fill the safe zone while the others shrink, dim and push away; optional return to the grid.",
+  "shapes": ["16:9", "1:1", "4:5", "9:16"],
+  "api": "const L = VFX[\"layout-grid\"](stage, { W, H, cols, rows, t0, stagger, gap, focus: { index, t, t1 }, ground }); L.slots.cells[i], L.frames[i], L.cellSize; L.seek(t)",
+  "params": [
+    { "name": "W", "type": "px", "doc": "Stage width (default stage.offsetWidth)." },
+    { "name": "H", "type": "px", "doc": "Stage height (default stage.offsetHeight)." },
+    { "name": "cols", "type": "int", "default": "3 (16:9) / 2", "doc": "Columns." },
+    { "name": "rows", "type": "int", "default": "2 / 3 (9:16)", "doc": "Rows. Cells are row-major in slots.cells." },
+    { "name": "t0", "type": "seconds", "default": 0, "doc": "Cascade start; each cell waits (row + col) * stagger." },
+    { "name": "stagger", "type": "seconds", "default": 0.09, "doc": "Delay per diagonal step." },
+    { "name": "gap", "type": "px at 1080", "default": 28, "doc": "Gap between cells." },
+    { "name": "focus", "type": "{ index, t, t1? }", "doc": "Cell index zooms to fill the safe zone at t (spring ~0.8 s); back to the grid at t1 if given." },
+    { "name": "ground", "type": "css colour", "default": "transparent", "doc": "Optional background for the layout root." }
+  ],
+  "usage": "const L = VFX[\"layout-grid\"]($('#stage'), { W: 1920, H: 1080, t0: 0.1, focus: { index: 1, t: 2.4, t1: 4.2 } });\nL.slots.cells.forEach((c, i) => c.appendChild(screens[i])); // design each at L.cellSize\n// in window.seek: L.seek(t);",
+  "preview": { "T": 6, "W": 1920, "H": 1080, "posterAt": 3.4 },
+  "source": "Feature-wall grid with focus zoom (FLIP-style transform), built for the studio's layout catalog."
+}

@@ -1,0 +1,22 @@
+{
+  "id": "typing-caret",
+  "name": "Typing with caret",
+  "type": "ui",
+  "purpose": "Type a query, a message or a field value into rebuilt UI with a human rhythm: seeded per-key jitter, pauses after spaces and punctuation, a caret that blinks only when idle, an optional typo fixed live and an optional delete-and-retype. keyTimes gives one sfx:key per keystroke.",
+  "shapes": ["9:16", "4:5", "1:1", "16:9"],
+  "api": "const fx = VFX[\"typing-caret\"](el, { text, t0, cps, seed, caretColor, typo, retype, placeholder, caretOff }); fx.seek(t); fx.keyTimes; fx.done; fx.textAt(t)",
+  "params": [
+    { "name": "text", "type": "string", "doc": "Text to type (default: el's text)." },
+    { "name": "t0", "type": "seconds", "default": 0, "doc": "First keystroke (design time)." },
+    { "name": "cps", "type": "number", "default": 14, "doc": "Average characters per second (real typing: 8-16)." },
+    { "name": "seed", "type": "number", "default": 11, "doc": "Seed of the per-key jitter (same seed, same rhythm)." },
+    { "name": "caretColor", "type": "css colour", "default": "currentColor", "doc": "Caret colour." },
+    { "name": "typo", "type": "{at, wrong}", "doc": "At character index `at`, type `wrong` by mistake, pause, backspace it and carry on." },
+    { "name": "retype", "type": "{at, text}", "doc": "From time `at` (default 0.8 s after the end), hold backspace (accelerating) and type `text` instead." },
+    { "name": "placeholder", "type": "string", "doc": "Grey placeholder shown while the field is empty." },
+    { "name": "caretOff", "type": "seconds|null", "default": null, "doc": "Caret fades out from this time (field blurred)." }
+  ],
+  "usage": "const Q = VFX[\"typing-caret\"]($('#q'), { text: 'argan oil', t0: 0.5, cps: 11, typo: { at: 3, wrong: 'na' }, caretColor: '#ff6a2a' });\n// in window.seek: Q.seek(t);  SPEC sfx: Q.keyTimes.map(k => ['key', k])",
+  "preview": { "T": 5, "W": 1080, "H": 1080, "posterAt": 1.0 },
+  "source": "Typing + caret pattern from the motion-design engine (vendor/motion-design SKILL.md §11: rebuilt screens animate element by element, typing)."
+}

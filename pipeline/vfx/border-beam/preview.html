@@ -1,0 +1,32 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<style>
+html,body{margin:0;background:#0b0b0c;overflow:hidden}
+#stage{position:relative;width:1080px;height:1080px;overflow:hidden;background:#0b0b0c;font-family:-apple-system,"Helvetica Neue",Arial,sans-serif;color:#f4f4f5}
+.card{position:absolute;left:130px;top:200px;width:820px;height:560px;box-sizing:border-box;padding:56px 60px;border-radius:40px;background:linear-gradient(180deg,#17171a,#111113);border:1.5px solid #26262b}
+.tag{display:inline-flex;align-items:center;gap:12px;font-size:28px;color:#c4b5fd;background:rgba(167,139,250,.12);border-radius:30px;padding:10px 22px}
+.tag i{width:12px;height:12px;border-radius:50%;background:#a78bfa;display:block}
+h2{font-size:58px;letter-spacing:-.025em;margin:34px 0 14px;font-weight:700}
+p{font-size:32px;line-height:1.4;color:#a1a1aa;margin:0}
+p b{color:#f4f4f5;font-weight:600}
+.btn{position:absolute;left:60px;bottom:56px;height:96px;padding:0 40px;border-radius:24px;background:#f4f4f5;color:#0b0b0c;font-size:32px;font-weight:650;display:flex;align-items:center}
+.sec{position:absolute;right:60px;bottom:84px;font-size:30px;color:#71717a}
+.foot{position:absolute;left:0;right:0;top:830px;text-align:center;font-size:30px;color:#52525b}
+</style></head>
+<body><div id="stage">
+<div class="card" id="card">
+<span class="tag"><i></i>Suggested by Stockroom</span>
+<h2>Reorder 36 × Argan oil</h2>
+<p>250 ml runs out in <b>4 days</b> at the current pace. Your supplier delivers in 3.</p>
+<div class="btn">Create purchase order</div><span class="sec">Dismiss</span>
+</div>
+<div class="foot">Updated 2 min ago · Store 1</div>
+</div>
+<script src="../_core.js"></script>
+<script src="./effect.js"></script>
+<script src="../_preview.js"></script>
+<script>
+const fx = VFX["border-beam"](document.getElementById("card"), { colorFrom: "#ff6a2a", colorTo: "#a78bfa", speed: 4, t0: 0 });
+preview(4, (t) => fx.seek(t + 4));
+</script>
+</body></html>

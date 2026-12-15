@@ -1,0 +1,41 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<style>
+html,body{margin:0;background:#111;overflow:hidden}
+#stage{position:relative;width:1080px;height:1080px;overflow:hidden;background:#141228;font-family:-apple-system,"Helvetica Neue",Arial,sans-serif;color:#fff}
+.blob{position:absolute;left:0;top:0;border-radius:50%;will-change:transform}
+.grid{position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.16) 1.6px,transparent 1.8px);background-size:44px 44px}
+#card{position:absolute;left:150px;top:250px;width:780px;height:520px;box-sizing:border-box;padding:56px 60px;border-radius:48px}
+.r1{display:flex;justify-content:space-between;align-items:center;font-size:32px;opacity:.85}
+.r1 i{width:72px;height:48px;border-radius:12px;background:linear-gradient(135deg,#ffd27a,#ff8a3d);display:block;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.4)}
+.bal{white-space:nowrap;font-size:100px;font-weight:750;letter-spacing:-.04em;margin:44px 0 6px;font-variant-numeric:tabular-nums}
+.sub{font-size:32px;opacity:.78}
+.bal small{font-size:50px;font-weight:650;opacity:.72;letter-spacing:-.01em}
+.row{position:absolute;left:60px;right:60px;bottom:52px;display:flex;justify-content:space-between;font-size:30px}
+.row span{opacity:.7}.row b{font-weight:650}
+</style></head>
+<body><div id="stage">
+<div class="blob" id="b1" style="width:760px;height:760px;background:radial-gradient(circle,#ff6a2a 0,rgba(255,106,42,.55) 35%,rgba(255,106,42,0) 70%)"></div>
+<div class="blob" id="b2" style="width:820px;height:820px;background:radial-gradient(circle,#a78bfa 0,rgba(167,139,250,.5) 35%,rgba(167,139,250,0) 70%)"></div>
+<div class="blob" id="b3" style="width:640px;height:640px;background:radial-gradient(circle,#38bdf8 0,rgba(56,189,248,.45) 35%,rgba(56,189,248,0) 70%)"></div>
+<div class="grid"></div>
+<div id="card">
+<div class="r1"><span>Store balance</span><i></i></div>
+<div class="bal"><small>MAD</small> 48,210.00</div>
+<div class="sub">Available now · 3 stores</div>
+<div class="row"><span>Next payout</span><b>Fri 18 Dec · MAD 12,480.00</b></div>
+</div>
+</div>
+<script src="../_core.js"></script>
+<script src="./effect.js"></script>
+<script src="../_preview.js"></script>
+<script>
+const { drift } = VFX.util;
+const fx = VFX["glass-card"](document.getElementById("card"), { t0: 0.3, sheenAt: 1.6, tilt: 5 });
+const B = [["b1", 120, 60, 1], ["b2", 420, 420, 2], ["b3", -40, 520, 3]].map(([id, x, y, s]) => [document.getElementById(id), x, y, s]);
+preview(5, (t) => {
+  B.forEach(([b, x, y, s]) => b.style.transform = `translate(${(x + drift(t, s, 0.9) * 120).toFixed(2)}px,${(y + drift(t, s + 5, 0.8) * 90).toFixed(2)}px)`);
+  fx.seek(t);
+});
+</script>
+</body></html>

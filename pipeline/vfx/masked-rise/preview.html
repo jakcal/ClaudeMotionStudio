@@ -1,0 +1,16 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<style>
+html,body{margin:0;background:#f5f5f2;overflow:hidden}
+#stage{position:relative;width:1080px;height:1080px;overflow:hidden;background:#f5f5f2;font-family:-apple-system,"Helvetica Neue",Arial,sans-serif}
+h1{position:absolute;left:90px;right:90px;top:360px;margin:0;font-size:118px;line-height:1.05;font-weight:800;letter-spacing:-.03em;color:#0f172a}
+</style></head>
+<body><div id="stage"><h1 id="h1"></h1></div>
+<script src="../_core.js"></script>
+<script src="./effect.js"></script>
+<script src="../_preview.js"></script>
+<script>
+const fx = VFX["masked-rise"](document.getElementById("h1"), { text: "Stock *counted in~10 seconds", t0: 0.2, t1: 3.2, accent: "#ff6a2a", accent2: "#a78bfa" });
+preview(4, (t) => fx.seek(t));
+</script>
+</body></html>

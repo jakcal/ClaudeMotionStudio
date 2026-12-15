@@ -1,0 +1,21 @@
+{
+  "id": "cursor-tap",
+  "name": "Cursor / finger tap",
+  "type": "ui",
+  "purpose": "Drive a rebuilt product UI: a macOS pointer or a finger dot travels between targets on arced, spring-landed paths, presses and leaves a ripple on each tap. pressed(t) lets the film react (button squish, state change).",
+  "shapes": ["9:16", "4:5", "1:1", "16:9"],
+  "api": "const fx = VFX[\"cursor-tap\"](null, { stage, taps, style, from, lead, size, color, hideAt }); fx.seek(t); fx.pressed(t) -> index|null",
+  "params": [
+    { "name": "stage", "type": "element", "default": "#stage", "doc": "Positioned container the pointer and ripples are appended to; tap targets are measured relative to it." },
+    { "name": "taps", "type": "[{t, el, dx?, dy?} | {t, x, y}]", "doc": "Tap times (design s) and targets: an element (its centre, measured at factory time) or stage px." },
+    { "name": "style", "type": "\"cursor\"|\"finger\"", "default": "cursor", "doc": "macOS arrow (desktop UI) or a translucent finger dot (phone UI)." },
+    { "name": "from", "type": "{x, y}", "doc": "Where the pointer starts (default below-right of the first target)." },
+    { "name": "lead", "type": "seconds", "default": 0.9, "doc": "How long before the first tap the pointer appears and starts travelling." },
+    { "name": "size", "type": "px", "default": "52 cursor / 86 finger", "doc": "Pointer height or finger dot diameter." },
+    { "name": "color", "type": "css colour", "doc": "Ripple ring colour." },
+    { "name": "hideAt", "type": "seconds|null", "default": null, "doc": "Pointer fades out from this time." }
+  ],
+  "usage": "const TAP = VFX[\"cursor-tap\"](null, { taps: [{ t: 1.2, el: $('#add') }, { t: 2.1, el: $('#pay') }], style: 'finger' });\n// in window.seek: TAP.seek(t); const i = TAP.pressed(t); btn.style.transform = `scale(${i === 1 ? 0.97 : 1})`;\n// SFX: one sfx:click at each taps[i].t",
+  "preview": { "T": 4.6, "W": 1080, "H": 1920, "posterAt": 1.75 },
+  "source": "Cursor + click ripple pattern from the motion-design engine (vendor/motion-design SKILL.md §11: screens rebuilt in code, cursor clicks)."
+}

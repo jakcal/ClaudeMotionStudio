@@ -1,0 +1,22 @@
+{
+  "id": "flood",
+  "name": "Colour flood",
+  "type": "transition",
+  "purpose": "A tapped element floods the frame in its colour (disc from its centre clearing the farthest corner in ~0.33 s), holds while the scene swaps underneath, then contracts in log space into a target element and lands on its box with a spring.",
+  "shapes": ["9:16", "4:5", "1:1", "16:9"],
+  "api": "const fx = VFX.flood(stage, { source, target, color, t0, dur, hold, back, targetRadius, z }); fx.seek(t); fx.covered(t); fx.el",
+  "params": [
+    { "name": "source", "type": "element", "doc": "Flood starts at its centre, at its size. Default colour = its background." },
+    { "name": "target", "type": "element", "doc": "Optional. The flood contracts into its box (hidden while the flood lands, shown after). No target = the flood stays as the new background." },
+    { "name": "color", "type": "css colour", "doc": "Flood colour (default: source's background colour). Match the target's colour for a seamless landing." },
+    { "name": "t0", "type": "seconds", "default": 0, "doc": "Flood starts." },
+    { "name": "dur", "type": "seconds", "default": 0.33, "doc": "Grow time to clear the farthest corner (x1.05)." },
+    { "name": "hold", "type": "seconds", "default": 0.5, "doc": "Full-frame time before contracting (swap scenes here, see covered(t))." },
+    { "name": "back", "type": "seconds", "default": 0.55, "doc": "Contraction time into the target." },
+    { "name": "targetRadius", "type": "px", "doc": "Final corner radius (default: target's computed border-radius)." },
+    { "name": "z", "type": "number", "default": 60, "doc": "z-index of the flood disc." }
+  ],
+  "usage": "const FL = VFX.flood(stage, { source: $('#cta'), target: $('#badge'), color: '#ff6a2a', t0: 2.1, hold: 0.6 });\n// in window.seek: FL.seek(t); sceneA.style.visibility = t < 2.6 ? 'inherit' : 'hidden'; // swap while FL.covered(t)",
+  "preview": { "T": 4, "W": 1080, "H": 1080, "posterAt": 2.2 },
+  "source": "Flood rule from the motion-design engine (vendor/motion-design SKILL.md §2: clear the farthest corner x1.05 in ~0.3-0.35 s, then contract into the next object)."
+}

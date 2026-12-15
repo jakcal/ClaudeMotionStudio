@@ -1,0 +1,42 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<style>
+html,body{margin:0;background:#eceae5;overflow:hidden}
+#stage{position:relative;width:1080px;height:1080px;overflow:hidden;background:#f5f5f2;font-family:-apple-system,"Helvetica Neue",Arial,sans-serif;color:#0f172a}
+.hd{position:absolute;left:90px;right:90px;top:96px;display:flex;justify-content:space-between;align-items:baseline}
+.hd b{font-size:58px;letter-spacing:-.025em}.hd span{font-size:30px;color:#64748b}
+.field{position:absolute;left:90px;right:90px;top:210px;height:124px;border-radius:30px;background:#fff;box-shadow:inset 0 0 0 3px #0f172a,0 18px 40px rgba(15,23,42,.08);display:flex;align-items:center;padding:0 40px;box-sizing:border-box;gap:26px}
+.field svg{flex:none}
+#q{font-size:48px;letter-spacing:-.01em;position:relative}
+.list{position:absolute;left:90px;right:90px;top:384px}
+.row{height:150px;border-radius:28px;background:#fff;border:1px solid #e7e4dd;margin-bottom:20px;display:flex;align-items:center;padding:0 34px;box-sizing:border-box;gap:28px;will-change:transform,opacity;opacity:0}
+.row i{width:82px;height:82px;border-radius:22px;flex:none}
+.row div{flex:1}.row b{font-size:36px;display:block}.row em{font-style:normal;font-size:28px;color:#64748b}
+.row strong{font-size:34px;font-variant-numeric:tabular-nums}.row .low{color:#dc2626}
+</style></head>
+<body><div id="stage">
+<div class="hd"><b>Inventory</b><span>1,284 products</span></div>
+<div class="field"><svg width="46" height="46" viewBox="0 0 24 24" fill="none" stroke="#64748b" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.6-3.6"/></svg><span id="q"></span></div>
+<div class="list" id="list"></div>
+</div>
+<script src="../_core.js"></script>
+<script src="./effect.js"></script>
+<script src="../_preview.js"></script>
+<script>
+const { step, clamp } = VFX.util;
+const R = [["Argan oil 250 ml","SKU AO-250 · Shelf B2","42","#d9a441",""],["Argan oil 100 ml","SKU AO-100 · Shelf B2","118","#e8c27a",""],["Argan soap bar","SKU AS-001 · Shelf C4","9","#b98a5a","low"],["Argan hair mask 200 ml","SKU AH-200 · Shelf B4","64","#c9935e",""]];
+const list = document.getElementById("list");
+const rows = R.map(([n,s,q,c,l]) => { const d = document.createElement("div"); d.className = "row"; d.innerHTML = `<i style="background:${c}"></i><div><b>${n}</b><em>${s}</em></div><strong class="${l}">${q} in stock</strong>`; list.appendChild(d); return d; });
+const fx = VFX["typing-caret"](document.getElementById("q"), { text: "argan oil", t0: 0.5, cps: 11, seed: 4, caretColor: "#ff6a2a", typo: { at: 3, wrong: "na" }, placeholder: "Search products" });
+// results react to the query: they land once the 5th key is down
+const tShow = fx.keyTimes[Math.min(fx.keyTimes.length - 1, 9)];
+preview(5, (t) => {
+  fx.seek(t);
+  rows.forEach((r, i) => {
+    const p = step(t - tShow - i * 0.07, 2.2, 0.78);
+    r.style.opacity = clamp(p * 1.4).toFixed(3);
+    r.style.transform = `translateY(${((1 - p) * 60).toFixed(2)}px)`;
+  });
+});
+</script>
+</body></html>

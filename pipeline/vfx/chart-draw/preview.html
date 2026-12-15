@@ -1,0 +1,24 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<style>
+html,body{margin:0;background:#eceae5;overflow:hidden}
+#stage{position:relative;width:1080px;height:1080px;overflow:hidden;background:#f5f5f2;font-family:-apple-system,"Helvetica Neue",Arial,sans-serif;color:#0f172a}
+.card{position:absolute;left:70px;right:70px;border-radius:40px;background:#fff;border:1px solid #e7e4dd;box-shadow:0 24px 60px rgba(15,23,42,.07);padding:40px 44px;box-sizing:border-box}
+.h{display:flex;justify-content:space-between;align-items:baseline}
+.h span{font-size:30px;color:#64748b}.h b{font-size:58px;letter-spacing:-.03em}.h em{font-style:normal;font-size:30px;color:#16a34a;font-weight:600}
+.plot{position:relative;margin-top:18px}
+</style></head>
+<body><div id="stage">
+<div class="card" style="top:60px;height:560px"><div class="h"><div><span>Weekly sales · MAD</span><br><b>58,240</b></div><em>+22% vs last week</em></div><div class="plot" id="l" style="height:380px"></div></div>
+<div class="card" style="top:650px;height:370px"><div class="h"><span>Orders by day</span><span>This week</span></div><div class="plot" id="b" style="height:270px"></div></div>
+</div>
+<script src="../_core.js"></script>
+<script src="./effect.js"></script>
+<script src="../_preview.js"></script>
+<script>
+const D = ["Mon","Tue","Wed","Thu","Fri","Sat","Sun"];
+const L = VFX["chart-draw"](document.getElementById("l"), { data: [5200, 6100, 5600, 7400, 8100, 11800, 14040], labels: D, t0: 0.5, dur: 1.6, color: "#ff6a2a", tag: "MAD 14.0k" });
+const B = VFX["chart-draw"](document.getElementById("b"), { kind: "bar", data: [62, 71, 66, 84, 93, 131, 148], labels: D, t0: 1.6, dur: 0.8, color: "#0f172a", ticks: 2 });
+preview(5, (t) => { L.seek(t); B.seek(t); });
+</script>
+</body></html>

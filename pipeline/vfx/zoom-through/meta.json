@@ -1,0 +1,79 @@
+{
+  "id": "zoom-through",
+  "name": "Zoom through",
+  "type": "transition",
+  "purpose": "The camera dives into one element of scene A (log-space zoom, element glides to centre) until it fills the frame, while scene B grows out of the inside of that element, clipped to its box and radius. The tile becomes the next screen with no cut.",
+  "shapes": [
+    "9:16",
+    "4:5",
+    "1:1",
+    "16:9"
+  ],
+  "api": "const fx = VFX[\"zoom-through\"](stage, { from, target, to, t0, dur, fill, fadeAt, fadeTarget, radius, settle }); fx.seek(t); fx.at(t) -> {z, x, y}",
+  "params": [
+    {
+      "name": "from",
+      "type": "element",
+      "doc": "Scene A (absolute, full stage). Gets the camera transform; hidden once the dive lands."
+    },
+    {
+      "name": "target",
+      "type": "element",
+      "doc": "Element inside A to dive into (a tile, a card, a thumbnail)."
+    },
+    {
+      "name": "to",
+      "type": "element",
+      "doc": "Scene B (absolute, full stage, opaque background). Grows from inside the target."
+    },
+    {
+      "name": "t0",
+      "type": "seconds",
+      "default": 0,
+      "doc": "Dive starts."
+    },
+    {
+      "name": "dur",
+      "type": "seconds",
+      "default": 1.2,
+      "doc": "Dive length (cubic in-out in log zoom space)."
+    },
+    {
+      "name": "fill",
+      "type": "number",
+      "default": 1.04,
+      "doc": "Over-zoom past 'target covers the stage' so its edges leave the frame."
+    },
+    {
+      "name": "fadeAt",
+      "type": "number",
+      "default": 0.42,
+      "doc": "Share of the dive at which B starts fading in inside the target."
+    },
+    {
+      "name": "fadeTarget",
+      "type": "boolean",
+      "default": true,
+      "doc": "Fade the target's own children out just before B shows (its background stays: match it to B's)."
+    },
+    {
+      "name": "radius",
+      "type": "px",
+      "doc": "Target corner radius for B's clip (default: computed); fades to 0 as it fills."
+    },
+    {
+      "name": "settle",
+      "type": "boolean",
+      "default": true,
+      "doc": "B springs from its landing over-scale back to 1 after the dive."
+    }
+  ],
+  "usage": "const ZT = VFX[\"zoom-through\"](stage, { from: $('#dash'), target: $('#tile-revenue'), to: $('#detail'), t0: 2.0, dur: 1.2 });\n// in window.seek: ZT.seek(t);",
+  "preview": {
+    "T": 4.5,
+    "W": 1080,
+    "H": 1080,
+    "posterAt": 1.7
+  },
+  "source": "Camera rules from the motion-design engine (vendor/motion-design SKILL.md §2: one camera transform, log-space zoom, shared elements instead of cuts)."
+}

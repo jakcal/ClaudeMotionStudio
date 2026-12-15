@@ -1,0 +1,267 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Brand · template film</title>
+<style>
+@font-face{font-family:P;src:url(assets/poppins-500-latin.woff2);font-weight:500}
+@font-face{font-family:P;src:url(assets/poppins-600-latin.woff2);font-weight:600}
+@font-face{font-family:P;src:url(assets/poppins-700-latin.woff2);font-weight:700}
+@font-face{font-family:P;src:url(assets/poppins-800-latin.woff2);font-weight:800}
+/* brand slots: replace these four with the project's colours */
+:root{--accent:#4f46e5;--accent2:#3730a3;--ground:#fafaf9;--ink:#1c1917}
+html,body{margin:0;background:#111}
+#stage{position:relative;width:1080px;height:1920px;overflow:hidden;background:var(--ground);font-family:P,sans-serif;color:var(--ink)}
+#cam{position:absolute;inset:0;transform-origin:50% 50%}
+.abs{position:absolute}
+.line{position:absolute;left:0;right:0;text-align:center;white-space:nowrap}
+.w{display:inline-block;overflow:hidden;vertical-align:bottom;padding:0 .08em .12em;margin-bottom:-.12em}
+.w>span{display:inline-block;will-change:transform}
+.or{color:var(--accent)}
+.k{font-weight:800;letter-spacing:-.02em}
+.acc{color:var(--accent)}
+#grain{position:absolute;inset:0;pointer-events:none;opacity:.05;z-index:90;
+ background-image:radial-gradient(#000 1px,transparent 1px);background-size:4px 4px}
+#flood{position:absolute;border-radius:50%;background:var(--accent);z-index:30;left:0;top:0;width:2px;height:2px}
+.chip{position:absolute;left:50%;padding:22px 46px;border-radius:999px;border:3px solid var(--accent);background:#fff;
+ font-weight:700;font-size:64px;color:var(--accent2);white-space:nowrap;z-index:12}
+/* placeholder product UI: swap for real screens from the project's sources */
+.card{background:#fff;border-radius:36px;box-shadow:0 40px 80px -30px rgba(28,25,23,.35);overflow:hidden}
+.sheet{width:400px;height:480px;padding:34px;box-sizing:border-box}
+.sheet i{display:block;height:22px;border-radius:6px;background:#e7e5e4;margin:0 0 18px}
+.sheet i:nth-child(3n){width:62%} .sheet i:nth-child(4n){width:80%;background:#fecaca}
+.app{width:900px;height:560px;padding:44px;box-sizing:border-box}
+.app .top{display:flex;align-items:center;gap:18px;font-weight:700;font-size:40px}
+.app .dot{width:34px;height:34px;border-radius:10px;background:var(--accent)}
+.app .tiles{display:flex;gap:22px;margin:34px 0}
+.app .tile{flex:1;height:120px;border-radius:22px;background:#f5f5f4;padding:20px;box-sizing:border-box}
+.app .tile b{display:block;font-size:44px;font-weight:800}
+.app .tile s{display:block;width:60%;height:14px;border-radius:7px;background:#d6d3d1;text-decoration:none}
+.app .bars{display:flex;align-items:flex-end;gap:20px;height:200px}
+.app .bars u{flex:1;border-radius:12px 12px 4px 4px;background:var(--accent);opacity:.85}
+/* feature visual: swap for a real screen or photo */
+.list{width:700px;height:700px;display:flex;align-items:center;justify-content:center;background:linear-gradient(160deg,var(--accent),var(--accent2))}
+.list b{width:300px;height:300px;border-radius:50%;background:#fff;color:var(--accent);display:flex;align-items:center;justify-content:center;font-size:170px;font-weight:800}
+#hud{position:fixed;left:8px;bottom:8px;color:#fff;font:14px monospace;z-index:999}
+</style>
+</head>
+<body>
+<div id="stage">
+ <div id="cam">
+  <!-- S1 hook -->
+  <div id="s1" class="abs" style="inset:0;z-index:10">
+   <div class="line k" id="h1" style="top:310px;font-size:118px;line-height:1.1"></div>
+   <div class="line k" id="h2" style="top:450px;font-size:118px;line-height:1.1"></div>
+  </div>
+  <!-- the old way (a messy sheet), handed off to the product -->
+  <div id="old" class="abs card sheet" style="z-index:11"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+  <div id="app" class="abs card app" style="z-index:11">
+   <div class="top"><span class="dot"></span>Brand</div>
+   <div class="tiles"><div class="tile"><b>128</b><s></s></div><div class="tile"><b>2 h</b><s></s></div><div class="tile"><b>+18%</b><s></s></div></div>
+   <div class="bars"><u style="height:40%"></u><u style="height:55%"></u><u style="height:48%"></u><u style="height:70%"></u><u style="height:62%"></u><u style="height:85%"></u><u style="height:100%"></u></div>
+  </div>
+  <!-- S2 numbers -->
+  <div id="p1" class="abs" style="left:0;right:0;top:1220px;text-align:center;z-index:12">
+   <div id="p1a" style="font-weight:600;font-size:54px;color:#57534e"></div>
+   <div id="p1b" class="k" style="font-size:150px;line-height:1.05;position:relative;display:inline-block"><span id="num">12</span> h
+     <div id="strike" style="position:absolute;left:-2%;top:52%;height:12px;background:var(--ink);border-radius:6px;width:0"></div></div>
+  </div>
+  <div id="p2" class="abs" style="left:0;right:0;top:1440px;text-align:center;z-index:12;font-weight:600;font-size:54px;color:var(--accent2)"></div>
+  <!-- flood + S3 -->
+  <div id="flood"></div>
+  <div id="s3" class="abs" style="inset:0;z-index:31;color:#fff">
+   <div id="app3" class="abs" style="left:160px;top:1260px;transform-origin:0 0"></div>
+   <div class="line k" id="t1" style="top:560px;font-size:96px"></div>
+   <div class="line k" id="big" style="top:700px;font-size:240px;line-height:1"></div>
+   <div class="line" id="t2" style="top:1080px;font-size:66px;font-weight:600"></div>
+   <div class="line" id="t3" style="top:1170px;font-size:52px;font-weight:500;opacity:.9"></div>
+  </div>
+  <!-- S4 features -->
+  <div id="s4" class="abs" style="inset:0;z-index:12">
+   <div class="line k" id="n0" style="top:300px;font-size:76px"></div>
+   <div id="mood" class="abs card list" style="left:190px;top:540px;border-radius:48px"><b>✓</b></div>
+   <div class="line" id="n1" style="top:420px;font-size:54px;font-weight:600;color:#78716c"></div>
+   <div class="chip" id="c0">Fast</div>
+   <div class="chip" id="c1">Simple</div>
+   <div class="chip" id="c2">Mobile</div>
+   <div class="chip" id="c3">Secure</div>
+  </div>
+  <!-- S5 CTA -->
+  <div id="s5" class="abs" style="inset:0;z-index:12">
+   <div class="line k" id="e0" style="top:300px;font-size:80px"></div>
+   <div class="line k" id="e1" style="top:1150px;font-size:130px"></div>
+   <div class="line" id="e2" style="top:1320px;font-size:62px;font-weight:700"></div>
+   <div id="btn" class="abs" style="left:50%;top:1420px;padding:30px 70px;border-radius:999px;background:var(--accent2);color:#fff;font-weight:800;font-size:66px;white-space:nowrap">example.com</div>
+   <div class="line" id="e3" style="top:1590px;font-size:40px;font-weight:500;color:#a8a29e">No card needed · cancel any time</div>
+  </div>
+ </div>
+ <img id="corner" src="assets/logo.svg" class="abs" style="left:44px;top:140px;width:124px;z-index:95;border-radius:50%;box-shadow:0 10px 30px -10px rgba(0,0,0,.25)">
+ <div id="flood2" class="abs" style="border-radius:50%;background:var(--accent);z-index:96;left:0;top:0;width:2px;height:2px"></div>
+ <div id="end" class="abs" style="inset:0;z-index:97;color:#fff">
+  <img id="biglogo" src="assets/logo.svg" class="abs" style="left:310px;top:560px;width:460px;border-radius:50%;box-shadow:0 40px 90px -30px rgba(0,0,0,.45)">
+  <div class="line k" id="x1" style="top:1110px;font-size:70px"></div>
+  <div class="line k" id="x2" style="top:1200px;font-size:130px"></div>
+  <div class="line" id="x3" style="top:1420px;font-size:40px;font-weight:500;opacity:.85">Brand · free plan</div>
+ </div>
+ <div id="grain"></div>
+</div>
+<div id="hud"></div>
+<script>
+/*SPEC*/
+const SPEC={"W":1080,"H":1920,"T":13.05,"WARP":[[0,0],[13,13],[13.05,13]],"lines":[0,2,4.5,7,9.5,11],"cues":[["whoosh",0.1,0.25],["whoosh",2,0.18],["tick",3,0.25],["tick",3.35,0.16],["tick",3.415,0.16],["tick",3.48,0.16],["tick",3.545,0.16],["tick",3.61,0.16],["tick",3.675,0.16],["tick",3.74,0.16],["tick",3.805,0.16],["tick",3.87,0.16],["pop",3.3,0.3,420,900],["rise",4.22,0.35],["thump",4.5,0.55],["pop",7.5,0.3,600,1300],["pop",7.75,0.3,690,1390],["pop",8,0.3,780,1480],["pop",8.25,0.3,870,1570],["whoosh",9.5,0.2],["pop",10.6,0.35,700,1500,0.07],["rise",10.95,0.35],["thump",11.3,0.4],["pop",11.75,0.25,500,1000]],"dropD":4.5,"dropSong":31.97,"musicLevel":0.8};
+const W=SPEC.W,H=SPEC.H,T=SPEC.T;
+
+const $=id=>document.getElementById(id);
+const clamp=(x,a=0,b=1)=>Math.min(b,Math.max(a,x));
+const seg=(t,a,b)=>clamp((t-a)/(b-a));
+const io=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2;
+const out=x=>1-Math.pow(1-x,3);
+const expo=x=>x>=1?1:1-Math.pow(2,-10*x);
+const inn=x=>x*x*x;
+const lerp=(a,b,x)=>a+(b-a)*x;
+// voice-over re-time: [film-out time, design timeline time]; identity until a voice is synced
+const WARP=SPEC.WARP;
+function warp(t){ for(let i=1;i<WARP.length;i++){ const [a,x]=WARP[i-1],[b,y]=WARP[i]; if(t<=b) return x+(y-x)*clamp((t-a)/(b-a)); } return 13; }
+// closed-form spring step response, f = natural freq (Hz), z = damping ratio
+function step(t,f=2.2,z=.78){ if(t<=0)return 0; const w=2*Math.PI*f;
+  if(z>=1) return 1-Math.exp(-w*t)*(1+w*t);
+  const wd=w*Math.sqrt(1-z*z); return 1-Math.exp(-z*w*t)*(Math.cos(wd*t)+z*w/wd*Math.sin(wd*t)); }
+
+// masked word rise
+function words(el,txt){ el.innerHTML=txt.split(' ').map(w=>{const a=w.startsWith('*'); w=w.replace(/\*/g,'').replace(/~/g,'&nbsp;');
+  return `<span class="w"><span${a?' class="or"':''}>${w}</span></span>`;}).join(' ');
+  return [...el.querySelectorAll('.w>span')]; }
+function rise(ws,t,t0,tOut=null,st=.055){ ws.forEach((s,i)=>{ let p=out(seg(t,t0+i*st,t0+i*st+.42));
+  let y=(1-p)*105, r=(1-p)*6;
+  if(tOut!==null){ const q=inn(seg(t,tOut+i*.03,tOut+i*.03+.28)); y-=q*110; }
+  s.style.transform=`translateY(${y}%) rotate(${r}deg)`; }); }
+
+// the product card again on the flood (same markup, smaller)
+$('app3').appendChild($('app').cloneNode(true)).removeAttribute('id');
+$('app3').firstChild.style.cssText='position:relative;color:var(--ink);transform:scale(.845);transform-origin:0 0';
+
+const H1=words($('h1'),'Still doing it');
+const H2=words($('h2'),'*by~hand?');
+const T1=words($('t1'),'Ten hours back');
+const BIG=words($('big'),'−10~h');
+const T2=words($('t2'),'every single week');
+const T3=words($('t3'),'Brand · free to start');
+const N0=words($('n0'),'Built for *small~teams');
+const N1=words($('n1'),'Everything in one place');
+const E0=words($('e0'),'Meet *Brand');
+const E1=words($('e1'),'Free~plan');
+const E2=words($('e2'),'Try it today at');
+const X1=words($('x1'),'Try it today at'), X2=words($('x2'),'example.com');
+$('p1a').innerHTML='<span class="w"><span>The old way, every week</span></span>';
+$('p2').innerHTML='<span class="w"><span>With Brand, all in one place</span></span>';
+const P1A=[...$('p1a').querySelectorAll('.w>span')], P2=[...$('p2').querySelectorAll('.w>span')];
+const fmt=n=>String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g,' ');
+const vis=(id,on)=>$(id).style.visibility=on?'inherit':'hidden';
+
+window.seek=async(tOut)=>{ const t=warp(tOut);
+  // ---------- camera: slow push + beat punches after the drop (120 BPM)
+  let z=1+0.02*t/T;
+  if(t>=4.5&&t<7){ const b=Math.floor((t-4.5)/0.5)*0.5+4.5; z+=0.03*Math.exp(-(t-b)/0.12); }
+  else if(t>=0.5&&t<4.5){ const b=Math.floor(t/0.5)*0.5; z+=0.008*Math.exp(-(t-b)/0.12); }
+  $('cam').style.transform=`scale(${z})`;
+
+  // ---------- S1 hook (0 - 2.0)
+  vis('s1',t<2.6);
+  rise(H1,t,-0.3,2.05); rise(H2,t,-0.18,2.1);
+
+  // old-way sheet: enters from below (0.15), sits centre; at 2.0 moves up for the numbers; at 3.25 hands off to the app
+  const bIn=step(t-0.15,1.6,.8);
+  let by=lerp(H+80,660,bIn), bs=1, bx=W/2, brot=(1-bIn)*-8;
+  const up=io(seg(t,2.0,2.45)); by=lerp(by,250,up); bs=lerp(1,0.92,up);
+  const hand=io(seg(t,3.2,3.6)); bs=lerp(bs,0.38,hand); bx=lerp(bx,W/2+165,hand); by=lerp(by,560,hand);
+  by+=Math.sin(t*2.1)*6;
+  $('old').style.transform=`translate(${bx-200}px,${by}px) scale(${bs}) rotate(${brot}deg)`;
+  vis('old',t<3.62);
+
+  // app card: appears around the shrinking sheet (3.25 - 3.7), leaves into the flood, comes back for the CTA
+  const cIn=step(t-3.25,1.9,.8);
+  let cs=lerp(0.75,1,cIn), co=clamp(cIn*1.6);
+  let cyc=420+Math.sin(t*2.1)*6;
+  const cBack=step(t-9.55,1.7,.82);
+  if(t>=9.5){ cs=lerp(0.7,0.95,cBack); co=clamp(cBack*1.5); cyc=lerp(540,450,cBack)+Math.sin(t*2.1)*5; }
+  vis('app',(t>=3.25&&t<4.62)||t>=9.5);
+  $('app').style.opacity=co;
+  $('app').style.transform=`translate(${W/2-450}px,${cyc}px) scale(${cs})`;
+
+  // ---------- S2 numbers (2.0 - 4.5)
+  vis('p1',t>=2.0&&t<4.6); vis('p2',t>=3.3&&t<4.6);
+  rise(P1A,t,2.05);
+  const pIn=step(t-2.15,2.2,.8);
+  $('p1b').style.transform=`translateY(${(1-pIn)*60}px)`; $('p1b').style.opacity=clamp(pIn*1.4);
+  const cnt=io(seg(t,3.35,3.95));
+  $('num').textContent=fmt(lerp(12,2,cnt));
+  $('p1b').classList.toggle('acc',cnt>0.98);
+  // strike the old number before it rolls
+  $('strike').style.width=(t<3.35?out(seg(t,2.85,3.15))*104:(1-seg(t,3.35,3.5))*104)+'%';
+  rise(P2,t,3.3);
+  $('p1a').querySelector('.w>span').textContent=t<3.35?'The old way, every week':'';
+
+  // ---------- flood (drop at 4.5), from the number, clears the farthest corner, contracts at 7.0
+  const fx=W/2, fy=1320;
+  const R=Math.max(...[[0,0],[W,0],[0,H],[W,H]].map(([x,y])=>Math.hypot(x-fx,y-fy)))*1.05;
+  let fr=0;
+  if(t>=4.25) fr=R*expo(seg(t,4.25,4.58));
+  if(t>=6.8){ const q=io(seg(t,6.8,7.15)); fr=lerp(R,0,q); }
+  const fcx=t>=6.8?lerp(fx,W/2,io(seg(t,6.8,7.15))):fx, fcy=t>=6.8?lerp(fy,420,io(seg(t,6.8,7.15))):fy;
+  $('flood').style.transform=`translate(${fcx-fr}px,${fcy-fr}px)`;
+  $('flood').style.width=$('flood').style.height=(2*fr)+'px';
+  vis('flood',fr>1);
+
+  // ---------- S3 (4.5 - 7.0)
+  vis('s3',t>=4.4&&t<7.0);
+  rise(T1,t,4.45,6.65); rise(BIG,t,4.55,6.7,.08); rise(T2,t,5.2,6.75,.045); rise(T3,t,5.7,6.8,.03);
+  { const c=step(t-5.0,1.8,.78), o=inn(seg(t,6.6,6.9)); $('app3').style.transform=`translateY(${(1-c)*500+o*400+Math.sin(t*2.1)*6}px) rotate(${(1-c)*6}deg)`; $('app3').style.opacity=clamp(c*2)*(1-o); }
+  const bp=step(t-4.55,1.4,.74); $('big').style.transform=`scale(${lerp(1.25,1,bp)})`;
+
+  // ---------- S4 features (7.0 - 9.5)
+  vis('s4',t>=7.0&&t<9.6);
+  rise(N0,t,7.05,9.2); rise(N1,t,7.3,9.25,.03);
+  { const m=step(t-7.2,1.6,.8), o=inn(seg(t,9.1,9.45));
+    $('mood').style.transform=`translateY(${(1-m)*120-o*80}px) scale(${lerp(.86,1,m)*(1+0.03*(t-7)/2.5)})`; $('mood').style.opacity=clamp(m*1.4)*(1-o); }
+  const pos=[[620,-280],[860,250],[1120,-280],[1300,230]];
+  ['c0','c1','c2','c3'].forEach((id,i)=>{ const s=step(t-(7.5+i*.25),2.3,.76);
+    const o=inn(seg(t,9.15+i*.04,9.45+i*.04));
+    const el=$(id); el.style.top=pos[i][0]+'px';
+    el.style.transform=`translateX(calc(-50% + ${pos[i][1]+Math.sin(t*1.7+i)*8}px)) translateY(${(1-s)*90+o*-140}px) scale(${lerp(.6,1,s)})`;
+    el.style.opacity=clamp(s*1.5)*(1-o); });
+
+  // ---------- S5 CTA (9.5 - 12)
+  vis('s5',t>=9.5);
+  rise(E0,t,9.55); rise(E1,t,9.9,null,.07); rise(E2,t,10.35);
+  const bt=step(t-10.6,2.0,.75);
+  $('btn').style.transform=`translateX(-50%) scale(${lerp(.5,1,bt)*(1+0.012*Math.sin(t*6))})`; $('btn').style.opacity=clamp(bt*1.5);
+  $('e3').style.opacity=seg(t,10.9,11.3);
+
+  // ---------- corner logo (whole film until the end card)
+  { const c=step(t+0.4,1.8,.8); $('corner').style.transform=`scale(${c})`; vis('corner',t<11.35); }
+  // ---------- end card: flood from the button (11.1), big logo + the site
+  { const bx=W/2, by=1490;
+    const R2=Math.max(...[[0,0],[W,0],[0,H],[W,H]].map(([x,y])=>Math.hypot(x-bx,y-by)))*1.05;
+    const r=t>=11.05?R2*expo(seg(t,11.05,11.4)):0;
+    $('flood2').style.transform=`translate(${bx-r}px,${by-r}px)`; $('flood2').style.width=$('flood2').style.height=(2*r)+'px';
+    vis('flood2',r>1); vis('end',t>=11.2);
+    const L=step(t-11.3,1.5,.74);
+    $('biglogo').style.transform=`scale(${lerp(.2,1,L)*(1+0.02*Math.sin((t-11.3)*3))}) rotate(${(1-L)*-25}deg)`;
+    rise(X1,t,11.6); rise(X2,t,11.75,null,.06);
+    $('x3').style.opacity=seg(t,12.1,12.5)*.85; }
+
+  $('hud').textContent=tOut.toFixed(2)+'s';
+};
+
+// preview controls
+let playing=false,t0=0,cur=0;
+function loop(ts){ if(!playing)return; cur=(ts-t0)/1000; if(cur>T){cur=0;t0=ts;} seek(cur); requestAnimationFrame(loop); }
+addEventListener('keydown',e=>{ if(e.code==='Space'){playing=!playing; if(playing){t0=performance.now()-cur*1000;requestAnimationFrame(loop);} }
+ if(e.code==='ArrowRight'){cur+=1/30;seek(cur)} if(e.code==='ArrowLeft'){cur=Math.max(0,cur-1/30);seek(cur)}
+ if(e.key==='r'){cur=0;seek(0)} });
+Promise.all([document.fonts.ready,...[...document.images].map(i=>i.decode())]).then(()=>{
+  if(new URLSearchParams(location.search).has('render')) $('hud').style.display='none';
+  seek(0); window.ready=true; });
+</script>
+</body>
+</html>

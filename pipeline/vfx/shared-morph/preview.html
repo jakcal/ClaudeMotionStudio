@@ -1,0 +1,45 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<style>
+html,body{margin:0;background:#f5f5f2;overflow:hidden}
+#stage{position:relative;width:1080px;height:1080px;overflow:hidden;background:#f5f5f2;font-family:-apple-system,"Helvetica Neue",Arial,sans-serif;color:#0f172a}
+.feed{position:absolute;left:140px;right:140px;top:110px}
+.row{height:120px;border-radius:28px;background:#fff;margin-bottom:24px;display:flex;align-items:center;padding:0 32px;gap:24px;font-size:30px;color:#334155;box-shadow:0 8px 24px rgba(15,23,42,.05)}
+.row i{width:64px;height:64px;border-radius:18px;background:#e2e8f0;flex:none}
+#chip{position:absolute;left:290px;top:860px;width:500px;height:104px;border-radius:52px;background:#ff6a2a;color:#fff;display:flex;align-items:center;gap:20px;padding:0 36px;box-sizing:border-box;font-size:32px;font-weight:700;box-shadow:0 18px 40px rgba(255,106,42,.35);z-index:5}
+#chip .dot{width:20px;height:20px;border-radius:50%;background:#fff}
+#chip span{margin-left:auto;font-weight:500;opacity:.85}
+#card{position:absolute;left:110px;top:150px;width:860px;height:780px;border-radius:44px;background:#0f172a;color:#f8fafc;box-shadow:0 40px 90px rgba(15,23,42,.35);z-index:6;overflow:hidden}
+#card .thumb{position:absolute;left:36px;right:36px;top:36px;height:440px;border-radius:28px;background:linear-gradient(135deg,#1e293b,#334155)}
+#card .play{position:absolute;left:50%;top:50%;width:120px;height:120px;margin:-60px;border-radius:50%;background:#ff6a2a}
+#card .play:after{content:"";position:absolute;left:48px;top:36px;border-left:38px solid #fff;border-top:24px solid transparent;border-bottom:24px solid transparent}
+#card .dur{position:absolute;right:24px;bottom:24px;padding:8px 16px;border-radius:12px;background:rgba(15,23,42,.7);font:600 26px Menlo,monospace}
+#card h2{position:absolute;left:56px;top:510px;margin:0;font-size:56px;letter-spacing:-.03em}
+#card p{position:absolute;left:56px;top:584px;margin:0;font-size:30px;color:#94a3b8}
+#card .btns{position:absolute;left:56px;right:56px;bottom:48px;display:flex;gap:20px}
+#card .btns b{flex:1;height:92px;border-radius:46px;display:flex;align-items:center;justify-content:center;font-size:30px;background:#1e293b}
+#card .btns b.p{background:#ff6a2a}
+</style></head>
+<body><div id="stage">
+<div class="feed"><div class="row"><i></i>Spring launch cut, v3</div><div class="row"><i></i>Onboarding walkthrough</div><div class="row"><i></i>Pricing page loop</div><div class="row"><i></i>Release notes, week 49</div></div>
+<div id="chip"><div class="dot"></div>Render ready<span>0:41</span></div>
+<div id="card"><div class="thumb"><div class="play"></div><div class="dur">0:41</div></div><h2>Spring launch cut, v4</h2><p>1080 x 1920 · captions EN, FR</p><div class="btns"><b>Share link</b><b class="p">Export MP4</b></div></div>
+</div>
+<script src="../_core.js"></script>
+<script src="./effect.js"></script>
+<script src="../_preview.js"></script>
+<script>
+const $ = (s) => document.querySelector(s);
+const { seg, o5, step, io } = VFX.util;
+const fx = VFX["shared-morph"]($("#chip"), $("#card"), { t0: 0.9, dur: 0.8 });
+const feed = $(".feed");
+preview(4, (t) => {
+  // chip pops in at the start of the loop, then hands over to the card
+  const k = Math.min(1.02, step(t - 0.05, 2.4, 0.78));
+  fx.seek(t);
+  if (t < 0.9) $("#chip").style.transform = `translateY(${((1 - k) * 160).toFixed(0)}px)`;
+  const dim = io(seg(t, 0.9, 1.5));
+  feed.style.opacity = (1 - 0.55 * dim).toFixed(3);
+});
+</script>
+</body></html>

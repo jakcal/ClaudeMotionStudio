@@ -1,0 +1,60 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<style>
+html,body{margin:0;background:#eceae5;overflow:hidden}
+#stage{position:relative;width:1080px;height:1920px;overflow:hidden;background:#f5f5f2;font-family:-apple-system,"Helvetica Neue",Arial,sans-serif;color:#0f172a}
+.top{position:absolute;left:64px;right:64px;top:110px;display:flex;justify-content:space-between;align-items:center}
+.top b{font-size:52px;letter-spacing:-.02em}.top span{font-size:30px;color:#64748b;background:#fff;border:1px solid #e5e2db;border-radius:40px;padding:14px 26px}
+.grid{position:absolute;left:64px;right:64px;top:260px;display:grid;grid-template-columns:1fr 1fr;gap:28px}
+.tile{position:relative;will-change:transform;height:300px;border-radius:32px;background:#fff;border:1px solid #e7e4dd;box-shadow:0 1px 0 rgba(0,0,0,.03),0 10px 30px rgba(15,23,42,.05);padding:34px;box-sizing:border-box;display:flex;flex-direction:column;justify-content:space-between}
+.tile i{width:72px;height:72px;border-radius:20px;display:block}
+.tile b{font-size:38px;letter-spacing:-.01em}.tile em{font-style:normal;font-size:30px;color:#64748b}
+.tile .q{position:absolute;will-change:transform;right:26px;top:26px;min-width:58px;height:58px;border-radius:29px;background:#ff6a2a;color:#fff;font-size:30px;font-weight:700;display:flex;align-items:center;justify-content:center;visibility:hidden}
+.sum{position:absolute;left:64px;right:64px;bottom:90px;background:#fff;border-radius:40px;border:1px solid #e7e4dd;padding:40px;box-shadow:0 20px 60px rgba(15,23,42,.08)}
+.row{display:flex;justify-content:space-between;font-size:32px;color:#475569}
+.tot{display:flex;justify-content:space-between;align-items:baseline;margin:18px 0 30px}.tot span{font-size:34px;color:#475569}.tot b{font-size:72px;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.pay{position:relative;will-change:transform;height:132px;border-radius:30px;background:#0f172a;color:#fff;font-size:42px;font-weight:700;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.pay .ok{position:absolute;will-change:transform;inset:0;background:#16a34a;display:flex;align-items:center;justify-content:center;gap:16px}
+</style></head>
+<body><div id="stage">
+<div class="top"><b>New order</b><span>Till 2 · Open</span></div>
+<div class="grid" id="grid"></div>
+<div class="sum"><div class="row"><span id="items">0 items</span><span>Table 7</span></div>
+<div class="tot"><span>Total</span><b id="tot">MAD 0.00</b></div>
+<div class="pay" id="pay"><span>Charge</span><div class="ok" id="ok">Paid &#10003;</div></div></div>
+</div>
+<script src="../_core.js"></script>
+<script src="./effect.js"></script>
+<script src="../_preview.js"></script>
+<script>
+const { seg, o5, step, clamp } = VFX.util;
+const P = [["Flat white",22,"#c7a17a"],["Croissant",14,"#f2c14e"],["Orange juice",18,"#ff8a3d"],["Avocado toast",46,"#7bb661"],["Iced latte",26,"#8fb3d9"],["Brownie",16,"#6b4a3a"]];
+const grid = document.getElementById("grid");
+const tiles = P.map(([n,p,c]) => { const d = document.createElement("div"); d.className = "tile"; d.innerHTML = `<i style="background:${c}"></i><div><b>${n}</b><br><em>MAD ${p.toFixed(2)}</em></div><div class="q">1</div>`; grid.appendChild(d); return d; });
+const pay = document.getElementById("pay");
+const seq = [[0.9,0],[1.7,3],[2.45,2],[3.35,-1]];
+const fx = VFX["cursor-tap"](null, { taps: seq.map(([t,i]) => ({ t, el: i < 0 ? pay : tiles[i] })), from: { x: 900, y: 1500 }, size: 60, hideAt: 3.95 });
+const tot = document.getElementById("tot"), items = document.getElementById("items"), ok = document.getElementById("ok");
+preview(4.6, (t) => {
+  fx.seek(t);
+  const pi = fx.pressed(t);
+  let sum = 0, n = 0;
+  seq.forEach(([tt, i], k) => {
+    if (i < 0) return;
+    const on = t >= tt;
+    if (on) { sum += P[i][1]; n++; }
+    const b = tiles[i].querySelector(".q");
+    b.style.visibility = on ? "inherit" : "hidden";
+    b.style.transform = `scale(${on ? step(t - tt, 2.6, 0.74).toFixed(3) : 0})`;
+    tiles[i].style.transform = `scale(${pi === k ? 0.975 : 1})`;
+    tiles[i].style.boxShadow = on ? "inset 0 0 0 4px #ff6a2a, 0 14px 34px rgba(255,106,42,.16)" : "";
+    tiles[i].style.background = on ? "#fff8f4" : "#fff";
+  });
+  tot.textContent = "MAD " + sum.toFixed(2);
+  items.textContent = n + (n === 1 ? " item" : " items");
+  pay.style.transform = `scale(${pi === 3 ? 0.97 : 1})`;
+  const paid = step(t - 3.42, 2.2, 0.8);
+  ok.style.transform = `translateY(${((1 - paid) * 100).toFixed(2)}%)`;
+});
+</script>
+</body></html>

@@ -1,0 +1,22 @@
+{
+  "id": "masked-rise",
+  "name": "Masked word rise",
+  "type": "text",
+  "purpose": "Kinetic headline or hook: words rise out of a mask one by one, accent words in a moving gradient, optional exit upward.",
+  "shapes": ["9:16", "4:5", "1:1", "16:9"],
+  "hook": true,
+  "api": "const fx = VFX[\"masked-rise\"](el, { text, t0, t1, stagger, dur, accent, accent2, spring }); fx.seek(t)",
+  "params": [
+    { "name": "text", "type": "string", "doc": "Words; *word = accent colour, ~ = non-breaking space. Default: el's text." },
+    { "name": "t0", "type": "seconds", "default": 0, "doc": "First word starts rising (design time)." },
+    { "name": "t1", "type": "seconds|null", "default": null, "doc": "Exit start: words leave upward with a 30 ms stagger. null = stays." },
+    { "name": "stagger", "type": "seconds", "default": 0.055, "doc": "Delay between words." },
+    { "name": "dur", "type": "seconds", "default": 0.42, "doc": "Rise time per word (ease out)." },
+    { "name": "accent", "type": "css colour", "doc": "Accent colour for *words." },
+    { "name": "accent2", "type": "css colour", "doc": "Second gradient stop for *words (default accent)." },
+    { "name": "spring", "type": "boolean", "default": false, "doc": "Spring settle with a small overshoot instead of ease out." }
+  ],
+  "usage": "const H1 = VFX[\"masked-rise\"]($('h1'), { text: \"Stock *counted in~10s\", t0: 0.1, t1: 2.6, accent: '#ff6a2a' });\n// in window.seek: H1.seek(t);",
+  "preview": { "T": 4, "W": 1080, "H": 1080, "posterAt": 1.4 },
+  "source": "Masked text rise from the motion-design engine (vendor/motion-design SKILL.md §2), as the studio's directed films use it."
+}

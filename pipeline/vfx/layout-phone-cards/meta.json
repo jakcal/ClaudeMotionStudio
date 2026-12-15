@@ -1,0 +1,22 @@
+{
+  "id": "layout-phone-cards",
+  "name": "Phone with floating cards",
+  "type": "layout",
+  "purpose": "Off-centre tilted phone with 2-4 floating cards (KPI, notification, chip) at different depths: the phone rises and sways in parallax, cards pop out of it on their own beats and drift. Caption sits low (portrait) or in a side column (landscape), never as the top two-liner.",
+  "shapes": ["9:16", "4:5", "16:9"],
+  "api": "const L = VFX[\"layout-phone-cards\"](stage, { W, H, cards, times, tilt, t0, screen, barInk, ground }); L.slots.screen, L.slots.cards[i], L.slots.caption, L.phone; L.seek(t)",
+  "params": [
+    { "name": "W", "type": "px", "doc": "Stage width (default stage.offsetWidth). W/H >= 0.95 = landscape arrangement." },
+    { "name": "H", "type": "px", "doc": "Stage height (default stage.offsetHeight)." },
+    { "name": "cards", "type": "0..4", "default": 3, "doc": "Number of floating card slots. Order = depth plan: 0 front top, 1 back middle (behind the phone), 2 front low, 3 front bottom." },
+    { "name": "times", "type": "seconds[]", "default": "t0+0.7, +0.45 each", "doc": "Design time each card pops out of the phone." },
+    { "name": "tilt", "type": "deg", "default": -6, "doc": "Resting rotation of the phone (it enters from tilt+8)." },
+    { "name": "t0", "type": "seconds", "default": 0, "doc": "Phone entrance start; the caption follows at +0.3." },
+    { "name": "screen", "type": "css colour", "default": "#fff", "doc": "Screen background behind the status bar and the screen slot." },
+    { "name": "barInk", "type": "css colour", "default": "#111", "doc": "Status bar text and icon colour (use light on a dark screen)." },
+    { "name": "ground", "type": "css colour", "default": "transparent", "doc": "Optional background for the layout root (the film's background shows otherwise)." }
+  ],
+  "usage": "const L = VFX[\"layout-phone-cards\"]($('#stage'), { W: 1080, H: 1920, cards: 3, times: [1.0, 1.5, 2.1], tilt: -6 });\nL.slots.screen.appendChild(myAppScreen);\nL.slots.cards[0].innerHTML = '<small>Today</small><b>$4,862</b>';\nL.slots.caption.innerHTML = '<h1>Every till, one screen.</h1>';\n// in window.seek: L.seek(t);",
+  "preview": { "T": 5, "W": 1080, "H": 1920, "posterAt": 2.8 },
+  "source": "Floating-UI product hero (device + depth-stacked cards), built for the studio's layout catalog."
+}

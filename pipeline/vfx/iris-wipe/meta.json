@@ -1,0 +1,26 @@
+{
+  "id": "iris-wipe",
+  "name": "Camera iris wipe",
+  "type": "transition",
+  "purpose": "Scene change through a camera diaphragm: 6 metal blades rotate shut on scene A (which pushes in), then open on scene B. Round iris with blades: 0.",
+  "shapes": ["9:16", "4:5", "1:1", "16:9"],
+  "api": "const fx = VFX[\"iris-wipe\"](stage, { from, to, t0, dur, cx, cy, at, blades, color, edge, hold, turn, angle }); fx.seek(t); fx.closed(t); fx.progress(t)",
+  "params": [
+    { "name": "from", "type": "element", "doc": "Scene A (absolute, fills the stage). Hidden once the iris is shut." },
+    { "name": "to", "type": "element", "doc": "Scene B. Hidden until the iris is shut, then revealed." },
+    { "name": "t0", "type": "seconds", "default": 0, "doc": "Iris starts closing." },
+    { "name": "dur", "type": "seconds", "default": 1, "doc": "Close + open time (half each), plus hold." },
+    { "name": "hold", "type": "seconds", "default": 0.06, "doc": "Fully shut this long between the halves." },
+    { "name": "cx", "type": "px", "doc": "Aperture centre x in stage px. Default: centre of `at`, else stage centre." },
+    { "name": "cy", "type": "px", "doc": "Aperture centre y in stage px." },
+    { "name": "at", "type": "element", "doc": "Centre the aperture on this element (e.g. the button that triggers the cut)." },
+    { "name": "blades", "type": "number", "default": 6, "doc": "Blade count (>= 3), or 0 for a round iris." },
+    { "name": "color", "type": "css colour", "default": "#141417", "doc": "Blade colour." },
+    { "name": "edge", "type": "css colour", "default": "rgba(255,255,255,.22)", "doc": "Blade edge highlight." },
+    { "name": "turn", "type": "number", "default": 1, "doc": "Blade rotation over the stroke, in sixths of a turn." },
+    { "name": "angle", "type": "radians", "default": -1.5708, "doc": "Starting angle of the first blade vertex." }
+  ],
+  "usage": "const IW = VFX[\"iris-wipe\"](stage, { from: $('#sceneA'), to: $('#sceneB'), t0: 2.4, dur: 0.9, at: $('#rec') });\n// in window.seek: IW.seek(t);",
+  "preview": { "T": 4, "W": 1080, "H": 1080, "posterAt": 1.5 },
+  "source": "6-blade iris from the motion-design engine's frame/frame.html reference (vendor/motion-design SKILL.md §2)."
+}

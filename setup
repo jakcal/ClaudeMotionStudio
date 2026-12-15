@@ -1,0 +1,3 @@
+#!/usr/bin/env bash
+# First-run setup wizard for ClaudeMotionStudio. ./setup --help for options.
+exec bash "$(cd "$(dirname "$0")" && pwd)/scripts/install/setup.sh" "$@"

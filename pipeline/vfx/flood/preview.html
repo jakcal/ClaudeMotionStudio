@@ -1,0 +1,52 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<style>
+html,body{margin:0;background:#f5f5f2;overflow:hidden}
+#stage{position:relative;width:1080px;height:1080px;overflow:hidden;background:#f5f5f2;font-family:-apple-system,"Helvetica Neue",Arial,sans-serif;color:#0f172a}
+.scene{position:absolute;inset:0}
+.plan{position:absolute;left:200px;right:200px;top:220px;padding:56px;border-radius:40px;background:#fff;box-shadow:0 30px 80px rgba(15,23,42,.10);will-change:transform}
+.plan small{font-size:26px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#ff6a2a}
+.plan h2{margin:18px 0 10px;font-size:72px;letter-spacing:-.03em}
+.plan h2 span{font-size:34px;color:#64748b;font-weight:500}
+.plan ul{margin:26px 0 40px;padding:0;list-style:none;font-size:30px;line-height:1.8;color:#334155}
+.plan li:before{content:"";display:inline-block;width:14px;height:14px;border-radius:50%;background:#cbd5e1;margin-right:18px}
+#cta{height:104px;border-radius:52px;background:#ff6a2a;color:#fff;font-size:34px;font-weight:700;display:flex;align-items:center;justify-content:center;will-change:transform}
+.done{position:absolute;left:0;right:0;top:470px;text-align:center;color:#fff;font-size:76px;font-weight:800;letter-spacing:-.03em;z-index:70;will-change:transform}
+#b .top{position:absolute;left:80px;right:80px;top:80px;height:110px;display:flex;align-items:center;gap:24px}
+#b .av{width:84px;height:84px;border-radius:50%;background:#e2e8f0}
+#b .name{font-size:36px;font-weight:700}
+#badge{margin-left:auto;padding:0 34px;height:74px;border-radius:37px;background:#ff6a2a;color:#fff;font-size:30px;font-weight:800;display:flex;align-items:center;letter-spacing:.04em}
+#b .grid{position:absolute;left:80px;right:80px;top:250px;display:grid;grid-template-columns:1fr 1fr;gap:32px}
+#b .tile{height:300px;border-radius:32px;background:#fff;box-shadow:0 14px 40px rgba(15,23,42,.06);padding:36px;box-sizing:border-box}
+#b .tile b{display:block;font-size:64px;letter-spacing:-.03em;margin-top:16px}
+#b .tile span{font-size:26px;color:#64748b}
+</style></head>
+<body><div id="stage">
+<div class="scene" id="a"><div class="plan" id="plan"><small>Studio plan</small><h2>$24 <span>/ month</span></h2>
+<ul><li>Unlimited renders</li><li>Brand kits and captions</li><li>4K export</li></ul><div id="cta">Start free trial</div></div></div>
+<div class="scene" id="b"><div class="top"><div class="av"></div><div class="name">Northwind Studio</div><div id="badge">PRO</div></div>
+<div class="grid"><div class="tile"><span>Renders this week</span><b>48</b></div><div class="tile"><span>Avg. render time</span><b>1m 12s</b></div><div class="tile"><span>Brand kits</span><b>3</b></div><div class="tile"><span>Storage</span><b>18 GB</b></div></div></div>
+<div class="done" id="done">Trial started</div>
+</div>
+<script src="../_core.js"></script>
+<script src="./effect.js"></script>
+<script src="../_preview.js"></script>
+<script>
+const $ = (s) => document.querySelector(s);
+const { seg, o5, inn, step, drift } = VFX.util;
+const fx = VFX.flood($("#stage"), { source: $("#cta"), target: $("#badge"), color: "#ff6a2a", t0: 0.9, hold: 0.75, back: 0.6 });
+preview(4, (t) => {
+  // button press before the flood
+  const press = 1 - 0.05 * o5(seg(t, 0.62, 0.78)) + 0.05 * o5(seg(t, 0.78, 0.95));
+  $("#cta").style.transform = `scale(${press.toFixed(4)})`;
+  $("#plan").style.transform = `translateY(${Math.round(drift(t, 2, 0.9) * 4)}px)`;
+  fx.seek(t);
+  const swap = t >= 1.5;
+  $("#a").style.visibility = swap ? "hidden" : "inherit";
+  $("#b").style.visibility = swap ? "inherit" : "hidden";
+  const d = step(t - 1.25, 2.4, 0.8) - inn(seg(t, 1.8, 2.0));
+  $("#done").style.opacity = Math.max(0, Math.min(1, d)).toFixed(3);
+  $("#done").style.transform = `translateY(${((1 - Math.min(1, step(t - 1.25, 2.4, 0.8))) * 40 - inn(seg(t, 1.8, 2.0)) * 30).toFixed(2)}px)`;
+});
+</script>
+</body></html>

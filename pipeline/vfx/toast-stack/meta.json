@@ -1,0 +1,20 @@
+{
+  "id": "toast-stack",
+  "name": "Notification stack",
+  "type": "ui",
+  "purpose": "Proof that the product is alive: notifications spring in from the top (or bottom) one by one; older ones sink behind with depth (scale, peek, dim) and only 3 stay visible. Lock screen, inbox or dashboard corner.",
+  "shapes": ["9:16", "4:5", "1:1", "16:9"],
+  "api": "const fx = VFX[\"toast-stack\"](null, { container, items, from, inset, top, gap, theme }); fx.seek(t); fx.cards",
+  "params": [
+    { "name": "container", "type": "element", "default": "#stage", "doc": "Positioned element the stack lives in; cards are its width minus 2*inset." },
+    { "name": "items", "type": "[{t, title, body, icon, tone, app, time}]", "doc": "Arrival time (design s), texts, icon (glyph or inline SVG), tone (icon tile colour), app name, time label (default \"now\")." },
+    { "name": "from", "type": "\"top\"|\"bottom\"", "default": "top", "doc": "Edge the cards enter from; older cards peek out on the other side." },
+    { "name": "inset", "type": "px", "default": 40, "doc": "Side margin inside the container." },
+    { "name": "top", "type": "px", "default": 120, "doc": "Distance of the newest card from the entry edge." },
+    { "name": "gap", "type": "px", "default": 26, "doc": "How far each older card peeks out." },
+    { "name": "theme", "type": "\"light\"|\"dark\"", "default": "light", "doc": "Frosted light (iOS-like) or dark cards." }
+  ],
+  "usage": "const TS = VFX[\"toast-stack\"](null, { items: [{ t: 0.4, app: 'Souk POS', icon: '✓', tone: '#16a34a', title: 'Payout sent', body: 'MAD 12,480.00' }] });\n// in window.seek: TS.seek(t);  SFX: one sfx:notif at each items[i].t",
+  "preview": { "T": 5.2, "W": 1080, "H": 1920, "posterAt": 3.1 },
+  "source": "Toast state from the UI-morph prompt (vendor/motion-design SKILL.md §9b) with §2 springs; stacked depth like iOS notification groups."
+}

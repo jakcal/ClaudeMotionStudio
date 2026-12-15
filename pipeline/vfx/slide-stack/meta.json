@@ -1,0 +1,23 @@
+{
+  "id": "slide-stack",
+  "name": "Slide stack deck",
+  "type": "transition",
+  "purpose": "Steps or screens as a deck: each new card springs in from one side with a tilt that straightens while the previous ones step back (scale down, peek out on the far edge, dim). Good for 'step 1, 2, 3' sequences and screen-to-screen flows.",
+  "shapes": ["9:16", "4:5", "1:1", "16:9"],
+  "api": "const fx = VFX[\"slide-stack\"](cards, { times, dir, gap, shrink, dim, depth, enterFirst, f, z }); fx.seek(t); fx.front(t)",
+  "params": [
+    { "name": "cards", "type": "element[]", "doc": "Cards or scenes stacked in the same place (position absolute, same box), back to front in arrival order." },
+    { "name": "times", "type": "seconds[]", "doc": "Arrival time of each card (default 0, 1, 2 ...)." },
+    { "name": "dir", "type": "string", "default": "up", "doc": "Where the next card comes from: up (from below), down (from above), left (from the right), right (from the left)." },
+    { "name": "gap", "type": "px", "default": 34, "doc": "How far each deck level peeks out on the far edge." },
+    { "name": "shrink", "type": "number", "default": 0.055, "doc": "Scale lost per deck level." },
+    { "name": "dim", "type": "number", "default": 0.1, "doc": "Darkening per deck level (max 0.6)." },
+    { "name": "depth", "type": "number", "default": 3, "doc": "Deck levels kept visible; deeper cards fade out." },
+    { "name": "enterFirst", "type": "boolean", "default": false, "doc": "The first card also springs in at times[0] (else it is in place from the start)." },
+    { "name": "f", "type": "number", "default": 1.9, "doc": "Spring frequency (Hz)." },
+    { "name": "z", "type": "number", "default": 0.8, "doc": "Spring damping ratio (>= 0.72)." }
+  ],
+  "usage": "const SS = VFX[\"slide-stack\"]([...document.querySelectorAll('.step')], { times: [0.4, 1.6, 2.8], dir: 'up', enterFirst: true });\n// in window.seek: SS.seek(t);",
+  "preview": { "T": 5, "W": 1080, "H": 1080, "posterAt": 2.6 },
+  "source": "Card-stack transition from the motion-design engine conventions (springs, one thing moves at a time, vendor/motion-design SKILL.md §2 / §9b)."
+}

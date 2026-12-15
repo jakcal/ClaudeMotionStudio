@@ -1,0 +1,22 @@
+{
+  "id": "layout-before-after",
+  "name": "Before / after slider",
+  "type": "layout",
+  "purpose": "Comparison: two versions of one screen in a rounded frame, the after version clipped right of a draggable-looking handle (line + knob) that springs to keyed positions; Before / After pills fade when their side is covered.",
+  "shapes": ["1:1", "16:9", "4:5", "9:16"],
+  "api": "const L = VFX[\"layout-before-after\"](stage, { W, H, keys, labels, t0, aspect, accent, radius, ground }); L.slots.before, L.slots.after; L.pos(t); L.seek(t)",
+  "params": [
+    { "name": "W", "type": "px", "doc": "Stage width (default stage.offsetWidth)." },
+    { "name": "H", "type": "px", "doc": "Stage height (default stage.offsetHeight)." },
+    { "name": "keys", "type": "[[seconds, 0..1], ...]", "default": "[[t0,.85],[t0+1,.2],[t0+2.4,.5]]", "doc": "Handle positions over time (share of the frame showing before); one spring per change." },
+    { "name": "labels", "type": "[string, string]", "default": "[\"Before\", \"After\"]", "doc": "Pill texts, top-left and top-right." },
+    { "name": "t0", "type": "seconds", "default": 0, "doc": "Frame entrance (scale 0.9 -> 1 spring); the handle appears at +0.25." },
+    { "name": "aspect", "type": "number", "doc": "Frame width / height; default fills the safe zone." },
+    { "name": "accent", "type": "css colour", "default": "#ff6a2a", "doc": "After pill colour." },
+    { "name": "radius", "type": "px at 1080", "default": 34, "doc": "Frame corner radius." },
+    { "name": "ground", "type": "css colour", "default": "transparent", "doc": "Optional background for the layout root." }
+  ],
+  "usage": "const L = VFX[\"layout-before-after\"]($('#stage'), { W: 1080, H: 1080, keys: [[0.3, 0.9], [1.2, 0.15], [2.6, 0.6]], labels: ['Spreadsheet', 'Tillbook'] });\nL.slots.before.appendChild(oldScreen); L.slots.after.appendChild(newScreen);\n// in window.seek: L.seek(t);",
+  "preview": { "T": 5, "W": 1080, "H": 1080, "posterAt": 2.0 },
+  "source": "Before/after comparison slider (clip-path reveal), built for the studio's layout catalog."
+}

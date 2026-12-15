@@ -1,0 +1,46 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<style>
+html,body{margin:0;background:#1a1c20;overflow:hidden}
+#stage{position:relative;width:1920px;height:1080px;overflow:hidden;background:radial-gradient(90% 90% at 70% 40%,#2b2e35 0%,#15171b 70%);font-family:-apple-system,"Helvetica Neue",Arial,sans-serif;color:#f4f1ea}
+.cap .eye{font:700 30px/1 Menlo,monospace;letter-spacing:.14em;color:#ff8a52;margin-bottom:34px}
+.cap h1{font-size:96px;line-height:.98;letter-spacing:-.035em;font-weight:800;margin:0 0 34px}
+.cap p{font-size:40px;line-height:1.3;margin:0;color:#a8a49b}
+.pg{display:flex;height:100%;color:#1d1f23;font-size:28px;background:#fbfaf8}
+.side{width:200px;background:#f1efea;padding:24px 18px;box-sizing:border-box;display:flex;flex-direction:column;gap:10px}
+.side div{padding:12px 16px;border-radius:12px;color:#77736b}.side .on{background:#fff;color:#1d1f23;font-weight:700;box-shadow:0 1px 3px rgba(0,0,0,.08)}
+.main{flex:1;padding:26px 30px;box-sizing:border-box;overflow:hidden}
+.kp{display:flex;gap:18px;margin-bottom:22px}.kp div{flex:1;background:#fff;border-radius:16px;padding:16px 20px;box-shadow:0 0 0 1px #ece9e3}
+.kp small{display:block;color:#8c877d;font-size:28px}.kp b{font-size:56px;letter-spacing:-.03em;line-height:1.1}
+.tr{display:grid;grid-template-columns:110px 1fr 120px 150px;align-items:center;padding:13px 6px;border-bottom:2px solid #efece6}
+.tr.h{color:#9a958a;font-size:28px;border-bottom-width:2px}
+.tr b{font-variant-numeric:tabular-nums}
+.st{font-size:28px;font-weight:700;padding:4px 14px;border-radius:99px;justify-self:start}
+.paid{background:#e4f3e8;color:#1f7a3d}.pack{background:#fff0e6;color:#d0490e}.new{background:#e9ecff;color:#3949c9}
+.amt{text-align:right}
+</style></head>
+<body><div id="stage"></div>
+<script src="../_core.js"></script>
+<script src="./effect.js"></script>
+<script src="../_preview.js"></script>
+<script>
+const stage = document.getElementById("stage");
+const L = VFX["layout-browser"](stage, { W: 1920, H: 1080, url: "app.tillbook.io/orders/today", tabs: ["Orders", "Stock", "Reports"], device: "laptop", t0: 0.15 });
+L.slots.caption.className += " cap";
+L.slots.caption.innerHTML = `<div class="eye">ORDERS</div><h1>Every order, one list.</h1><p>Walk-in, online and phone orders land in the same queue.</p>`;
+L.slots.screen.innerHTML = `<div class="pg"><div class="side"><div class="on">Orders</div><div>Stock</div><div>Clients</div><div>Reports</div></div>
+<div class="main"><div class="kp"><div><small>Orders today</small><b id="n">86</b></div><div><small>To pack</small><b id="p">12</b></div></div>
+<div class="tr h"><span>#</span><span>Client</span><span>Status</span><span class="amt">Total</span></div>
+<div class="tr" id="r0"><b>1087</b><span>Lina M.</span><span class="st new">New</span><b class="amt">$54.00</b></div>
+<div class="tr"><b>1086</b><span>Omar K.</span><span class="st pack">Pack</span><b class="amt">$23.90</b></div>
+<div class="tr"><b>1085</b><span>Sara B.</span><span class="st paid">Paid</span><b class="amt">$112.40</b></div>
+<div class="tr"><b>1084</b><span>Yuki T.</span><span class="st paid">Paid</span><b class="amt">$8.50</b></div>
+<div class="tr"><b>1083</b><span>Ines R.</span><span class="st paid">Paid</span><b class="amt">$41.20</b></div></div></div>`;
+const n = document.getElementById("n"), r0 = document.getElementById("r0");
+preview(5, (t) => {
+  L.seek(t);
+  n.textContent = t < 2.8 ? "86" : "87";
+  r0.style.background = `rgba(57,73,201,${(0.1 * Math.max(0, 1 - Math.abs(t - 3) / 0.8)).toFixed(3)})`;
+});
+</script>
+</body></html>

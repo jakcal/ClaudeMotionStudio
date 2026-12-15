@@ -1,0 +1,44 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<style>
+html,body{margin:0;background:#efe9df;overflow:hidden}
+#stage{position:relative;width:1080px;height:1920px;overflow:hidden;background:radial-gradient(120% 70% at 80% 30%,#f7f2ea 0%,#e9e1d4 100%);font-family:-apple-system,"Helvetica Neue",Arial,sans-serif;color:#15171b}
+.cap h1{font-size:92px;line-height:1;letter-spacing:-.035em;font-weight:800;margin:0 0 22px}
+.cap h1 em{font-style:normal;color:#ff6a2a}
+.cap p{font-size:42px;line-height:1.25;margin:0;color:#5d584f}
+.app{padding:26px 30px;font-size:28px}
+.app h2{font-size:44px;letter-spacing:-.02em;margin:10px 0 6px}
+.app .sub{color:#8c877d;font-size:28px;margin-bottom:22px}
+.tot{background:#15171b;color:#fff;border-radius:26px;padding:26px 28px;margin-bottom:22px}
+.tot small{font-size:28px;color:#a9a59c}.tot b{display:block;font-size:64px;letter-spacing:-.03em;margin-top:6px}
+.bars{display:flex;align-items:flex-end;gap:12px;height:120px;margin-top:16px}.bars i{flex:1;background:#ff6a2a;border-radius:8px 8px 3px 3px;opacity:.9}
+.o{display:flex;justify-content:space-between;align-items:center;padding:20px 0;border-bottom:2px solid #f1eee8}
+.o span{color:#8c877d}.o b{font-size:32px}
+.k small{display:block;font-size:28px;color:#8c877d;margin-bottom:6px}.k b{font-size:64px;letter-spacing:-.03em;line-height:1}.k em{font-style:normal;font-size:30px;font-weight:700;color:#1f7a3d;margin-left:10px}
+.n{display:flex;gap:20px;align-items:center;font-size:30px;line-height:1.25}.n .ic{width:64px;height:64px;border-radius:18px;background:#ff6a2a;flex:none;display:grid;place-items:center;color:#fff;font-weight:800;font-size:34px}.n b{display:block}
+.chip{display:flex;align-items:center;gap:14px;font-size:32px;font-weight:700}.chip i{width:22px;height:22px;border-radius:50%;background:#2fb463;box-shadow:0 0 0 8px #e3f5ea}
+</style></head>
+<body><div id="stage"></div>
+<script src="../_core.js"></script>
+<script src="./effect.js"></script>
+<script src="../_preview.js"></script>
+<script>
+const stage = document.getElementById("stage");
+const L = VFX["layout-phone-cards"](stage, { W: 1080, H: 1920, cards: 3, times: [1.0, 1.45, 1.9], t0: 0.1, tilt: -5 });
+L.slots.caption.className += " cap";
+L.slots.caption.innerHTML = `<h1>Every till.<br><em>One screen.</em></h1><p>Sales, stock and orders from all three shops, live.</p>`;
+L.slots.screen.innerHTML = `<div class="app"><div class="sub">Tuesday, all shops</div><div class="tot"><small>Sales today</small><b id="tot">$4,862</b><div class="bars">${[38,52,44,70,61,88,76].map(h=>`<i style="height:${h}%"></i>`).join("")}</div></div>
+<div class="o"><div><b>#1042</b> <span>Harbour St</span></div><b>$38.50</b></div>
+<div class="o"><div><b>#1041</b> <span>Mill Lane</span></div><b>$12.00</b></div>
+<div class="o"><div><b>#1040</b> <span>Harbour St</span></div><b>$64.20</b></div>
+<div class="o"><div><b>#1039</b> <span>Station Rd</span></div><b>$9.80</b></div></div>`;
+L.slots.cards[0].innerHTML = `<div class="k"><small>Avg. basket</small><b>$23.40</b><em>+8%</em></div>`;
+L.slots.cards[1].innerHTML = `<div class="chip"><i></i>3 tills online</div>`;
+L.slots.cards[2].innerHTML = `<div class="n"><div class="ic">!</div><div><b>Oat milk running low</b>6 left at Mill Lane</div></div>`;
+const tot = document.getElementById("tot");
+preview(5, (t) => {
+  L.seek(t);
+  tot.textContent = t < 2.2 ? "$4,862" : t < 3.4 ? "$4,900" : "$4,913";
+});
+</script>
+</body></html>

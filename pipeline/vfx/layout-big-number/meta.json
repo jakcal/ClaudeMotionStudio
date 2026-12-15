@@ -1,0 +1,24 @@
+{
+  "id": "layout-big-number",
+  "name": "Big number",
+  "type": "layout",
+  "purpose": "Full-bleed metric as the whole frame: a giant number (tight tracking, tabular figures, optional unit) fitted to the safe width lands from oversized on a spring, a small label and accent rule above it, a context line below, then it breathes. Works as a hook.",
+  "shapes": ["9:16", "4:5", "1:1", "16:9"],
+  "hook": true,
+  "api": "const L = VFX[\"layout-big-number\"](stage, { W, H, t0, ground, ink, accent, unit, fit, align, ghost }); L.slots.number, L.slots.label, L.slots.context; L.fit(); L.seek(t)",
+  "params": [
+    { "name": "W", "type": "px", "doc": "Stage width (default stage.offsetWidth)." },
+    { "name": "H", "type": "px", "doc": "Stage height (default stage.offsetHeight)." },
+    { "name": "t0", "type": "seconds", "default": 0, "doc": "Number lands (spring from 1.9x); label +0.35, rule +0.45, context +0.55." },
+    { "name": "ground", "type": "css colour", "default": "#101113", "doc": "Full-frame background." },
+    { "name": "ink", "type": "css colour", "default": "#f4f1ea", "doc": "Number and context colour." },
+    { "name": "accent", "type": "css colour", "default": "#ff6a2a", "doc": "Label, rule and unit colour." },
+    { "name": "unit", "type": "string", "doc": "Optional unit drawn after the number at 34% size, top-aligned (e.g. \"%\", \"x\", \"k\")." },
+    { "name": "fit", "type": "string", "doc": "Reference text measured for the size (e.g. the final value \"1,284\") so a counting number never resizes. Default: the slot's own text, refitted when its length changes." },
+    { "name": "ghost", "type": "boolean", "default": true, "doc": "Outlined giant copy of the number bleeding off the frame behind the block, drifting slowly (texture that fills the frame)." },
+    { "name": "align", "type": "\"left\"|\"center\"", "default": "left", "doc": "Block alignment inside the safe zone." }
+  ],
+  "usage": "const L = VFX[\"layout-big-number\"]($('#stage'), { W: 1080, H: 1920, t0: 0.1, fit: '1,284' });\nL.slots.label.textContent = 'Orders this week';\nL.slots.context.textContent = 'Up from 912 before the shop went live.';\n// in window.seek: L.slots.number.textContent = Math.round(1284 * k).toLocaleString('en-US'); L.seek(t);",
+  "preview": { "T": 5, "W": 1080, "H": 1920, "posterAt": 2.6 },
+  "source": "Editorial big-stat frame (oversized type as image), built for the studio's layout catalog."
+}

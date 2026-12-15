@@ -1,0 +1,32 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<style>
+html,body{margin:0;background:#f5f5f2;overflow:hidden}
+#stage{position:relative;width:1080px;height:1080px;overflow:hidden;background:#f5f5f2;font-family:-apple-system,"Helvetica Neue",Arial,sans-serif}
+.kick{position:absolute;left:0;right:0;top:250px;text-align:center;font-size:30px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:#64748b}
+h1{position:absolute;left:80px;right:80px;top:330px;margin:0;text-align:center;font-size:104px;line-height:1.08;font-weight:800;letter-spacing:-.035em;color:#0f172a}
+.sub{position:absolute;left:0;right:0;top:740px;text-align:center;font-size:32px;color:#475569}
+</style></head>
+<body><div id="stage">
+<div class="kick">Reelcraft for teams</div>
+<h1 id="h1"></h1>
+<div class="sub" id="sub">Script, cut and captions in under ten minutes.</div>
+</div>
+<script src="../_core.js"></script>
+<script src="./effect.js"></script>
+<script src="../_preview.js"></script>
+<script>
+const fx = VFX["word-swap"](document.getElementById("h1"), {
+  text: "Turn every|{}|into a *film",
+  words: ["release", "changelog", "demo", "pitch~deck", "roadmap"],
+  times: [0.15, 1.15, 2.1, 3.05, 4.0],
+  accent: "#ff6a2a",
+  pill: true,
+});
+const sub = document.getElementById("sub");
+preview(5, (t) => {
+  fx.seek(t);
+  sub.style.transform = `translateY(${(VFX.util.drift(t, 3, 0.8) * 3).toFixed(2)}px)`;
+});
+</script>
+</body></html>

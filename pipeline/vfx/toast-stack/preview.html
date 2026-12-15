@@ -1,0 +1,34 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<style>
+html,body{margin:0;background:#111;overflow:hidden}
+#stage{position:relative;width:1080px;height:1920px;overflow:hidden;font-family:-apple-system,"Helvetica Neue",Arial,sans-serif;color:#fff;
+background:radial-gradient(120% 70% at 20% 10%,#ff8a4c 0,rgba(255,138,76,0) 60%),radial-gradient(90% 60% at 90% 60%,#7c6cf0 0,rgba(124,108,240,0) 65%),linear-gradient(170deg,#2a1d3a,#0d1424)}
+.clock{position:absolute;left:0;right:0;top:300px;text-align:center}
+.clock span{display:block;font-size:40px;font-weight:600;opacity:.85}
+.clock b{display:block;font-size:220px;font-weight:700;letter-spacing:-.04em;line-height:1}
+#wrap{position:absolute;left:0;right:0;top:0;bottom:200px}
+.hint{position:absolute;left:0;right:0;bottom:120px;text-align:center;font-size:30px;opacity:.6}
+</style></head>
+<body><div id="stage">
+<div class="clock"><span>Tuesday 14 December</span><b>9:41</b></div>
+<div id="wrap"></div>
+<div class="hint">Swipe up to open</div>
+</div>
+<script src="../_core.js"></script>
+<script src="./effect.js"></script>
+<script src="../_preview.js"></script>
+<script>
+const bag = '<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 8h14l-1 12H6z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>';
+const box = '<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7l9-4 9 4-9 4z"/><path d="M3 7v10l9 4 9-4V7"/></svg>';
+const bank = '<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10l9-6 9 6"/><path d="M5 10v8M10 10v8M14 10v8M19 10v8M3 20h18"/></svg>';
+const star = '<svg viewBox="0 0 24 24" fill="#fff"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/></svg>';
+const fx = VFX["toast-stack"](null, { container: document.getElementById("wrap"), from: "bottom", top: 40, items: [
+  { t: 0.35, app: "Souk POS", icon: bag, tone: "#ff6a2a", title: "New order #1042", body: "3 items · MAD 420.00 · Table 4" },
+  { t: 1.5, app: "Stockroom", icon: box, tone: "#dc2626", title: "Low stock: Argan oil 250 ml", body: "4 left at Store 1. Reorder suggested: 36" },
+  { t: 2.6, app: "Souk POS", icon: bank, tone: "#16a34a", title: "Payout sent", body: "MAD 12,480.00 to account ending 2291" },
+  { t: 3.7, app: "Reviews", icon: star, tone: "#7c6cf0", title: "New 5-star review", body: "“Fast checkout, friendly staff.”" },
+] });
+preview(5.2, (t) => fx.seek(t));
+</script>
+</body></html>
