@@ -29,7 +29,7 @@ elif [ -e "$DIR" ]; then
   fail "$DIR exists and is not a git checkout. Move it away or set CMS_DIR=/another/folder."
 else
   say "→ Cloning into $DIR"
-  git clone "$REPO" "$DIR" || fail "Clone failed. If the repo is private, use: gh repo clone jakcal/ClaudeMotionStudio && cd ClaudeMotionStudio && ./setup"
+  git clone "$REPO" "$DIR" || fail "Clone failed. Check your network and that git can reach github.com."
 fi
 
 cd "$DIR"
